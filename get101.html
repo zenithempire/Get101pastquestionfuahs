@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>GET 101 — ZENITH Exam Companion | FUAHSE</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root {
+    --navy: #0D1B2A;
+    --navy2: #1A2E44;
+    --gold: #C9A84C;
+    --gold-light: #F0D078;
+    --gold-dim: #7A6228;
+    --teal: #0E6E7E;
+    --red: #C0392B;
+    --green: #1A7A4A;
+    --amber: #D68910;
+    --bg: #07111C;
+    --card: #111E2D;
+    --card2: #162030;
+    --border: #1E3048;
+    --text: #D4E0EC;
+    --muted: #6B8299;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  .content { position: relative; z-index: 1; }
+
+  /* ── GOLD LINE ── */
+  .gold-rule { border: none; border-top: 1px solid var(--gold-dim); opacity: 0.4; }
+
+  /* ── HEADER ── */
+  header {
+    background: linear-gradient(135deg, #07111C 0%, #0D2035 60%, #0A1A2E 100%);
+    border-bottom: 2px solid var(--gold-dim);
+    padding: 36px 24px 28px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: -2px; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+  .header-badge {
+    display: inline-block;
+    border: 1px solid var(--gold-dim);
+    color: var(--gold);
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    padding: 4px 12px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 6vw, 52px);
+    font-weight: 900;
+    color: #fff;
+    letter-spacing: -0.5px;
+    line-height: 1.1;
+  }
+  header h1 span { color: var(--gold); }
+  header p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 8px;
+    letter-spacing: 0.5px;
+  }
+  .stat-row {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    color: var(--gold);
+    font-weight: 700;
+  }
+  .stat-label { font-size: 11px; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; }
+
+  /* ── TABS ── */
+  .tab-bar {
+    display: flex;
+    overflow-x: auto;
+    background: var(--navy);
+    border-bottom: 1px solid var(--border);
+    padding: 0 16px;
+    gap: 2px;
+    scrollbar-width: none;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+  .tab-bar::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    flex-shrink: 0;
+    padding: 14px 16px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted);
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s;
+    letter-spacing: 0.3px;
+  }
+  .tab-btn:hover { color: var(--gold-light); }
+  .tab-btn.active {
+    color: var(--gold);
+    border-bottom-color: var(--gold);
+    background: rgba(201,168,76,0.06);
+  }
+
+  /* ── PANELS ── */
+  .panel { display: none; padding: 28px 20px; max-width: 900px; margin: 0 auto; }
+  .panel.active { display: block; }
+
+  /* ── SECTION HEADERS ── */
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 4px;
+  }
+  .section-desc {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 24px;
+    line-height: 1.6;
+  }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 14px;
+    transition: border-color 0.2s;
+  }
+  .card:hover { border-color: var(--gold-dim); }
+
+  /* ── Q NUMBER ── */
+  .q-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--gold);
+    letter-spacing: 2px;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+  }
+  .q-text {
+    font-size: 15px;
+    color: #E8F0F8;
+    line-height: 1.65;
+    font-weight: 500;
+    margin-bottom: 12px;
+  }
+
+  /* ── MCQ OPTIONS ── */
+  .mcq-options { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+  .opt-btn {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 14px;
+    background: var(--card2);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    cursor: pointer;
+    text-align: left;
+    font-size: 13.5px;
+    color: var(--text);
+    transition: all 0.15s;
+    font-family: 'DM Sans', sans-serif;
+    width: 100%;
+  }
+  .opt-btn:hover { border-color: var(--gold-dim); background: #1C2E42; }
+  .opt-btn.correct { border-color: var(--green); background: rgba(26,122,74,0.18); color: #7DEBA9; }
+  .opt-btn.wrong { border-color: var(--red); background: rgba(192,57,43,0.15); color: #FF8F82; }
+  .opt-btn.reveal-correct { border-color: var(--green); background: rgba(26,122,74,0.12); color: #7DEBA9; }
+  .opt-btn:disabled { cursor: default; }
+  .opt-letter {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--gold);
+    min-width: 18px;
+    margin-top: 1px;
+  }
+
+  /* ── REVEAL BTN ── */
+  .reveal-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    background: transparent;
+    border: 1px solid var(--gold-dim);
+    color: var(--gold);
+    border-radius: 6px;
+    font-size: 12px;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-transform: uppercase;
+  }
+  .reveal-btn:hover { background: rgba(201,168,76,0.1); border-color: var(--gold); }
+
+  /* ── ANSWER BOX ── */
+  .answer-box {
+    display: none;
+    margin-top: 12px;
+    padding: 14px 16px;
+    background: rgba(14,110,126,0.12);
+    border-left: 3px solid var(--teal);
+    border-radius: 0 8px 8px 0;
+    font-size: 13.5px;
+    color: #A8D8E8;
+    line-height: 1.7;
+  }
+  .answer-box.show { display: block; }
+  .answer-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--teal);
+    letter-spacing: 2px;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+  }
+
+  /* ── MISTAKE / TRICK CARDS ── */
+  .mistake-card {
+    background: var(--card);
+    border: 1px solid rgba(192,57,43,0.3);
+    border-left: 3px solid var(--red);
+    border-radius: 0 8px 8px 0;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+  }
+  .trick-card {
+    background: var(--card);
+    border: 1px solid rgba(214,137,16,0.3);
+    border-left: 3px solid var(--amber);
+    border-radius: 0 8px 8px 0;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+  }
+  .item-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+  }
+  .mistake-card .item-num { color: var(--red); }
+  .trick-card .item-num { color: var(--amber); }
+  .item-text { font-size: 13.5px; color: var(--text); line-height: 1.65; }
+
+  /* ── MNEMONIC ── */
+  .mnemonic-box {
+    background: linear-gradient(135deg, #0D2035, #132040);
+    border: 1px solid var(--gold-dim);
+    border-radius: 10px;
+    padding: 22px;
+    margin-top: 20px;
+    text-align: center;
+  }
+  .mnemonic-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .mnemonic-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--gold-light);
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .mnemonic-explain { font-size: 13px; color: var(--muted); line-height: 1.7; }
+
+  /* ── SCORE PANEL ── */
+  .score-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .score-big {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 900;
+    color: var(--gold);
+  }
+
+  /* ── PRIORITY BADGE ── */
+  .badge {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+  .badge-hot { background: rgba(192,57,43,0.2); color: #FF7F75; border: 1px solid rgba(192,57,43,0.4); }
+  .badge-high { background: rgba(214,137,16,0.2); color: #F0B429; border: 1px solid rgba(214,137,16,0.4); }
+  .badge-med { background: rgba(14,110,126,0.2); color: #4DD0E1; border: 1px solid rgba(14,110,126,0.4); }
+
+  /* ── PROGRESS BAR ── */
+  .prog-bar-wrap { background: var(--border); border-radius: 99px; height: 4px; margin: 16px 0; }
+  .prog-bar { height: 4px; border-radius: 99px; background: linear-gradient(90deg, var(--gold-dim), var(--gold)); transition: width 0.4s; }
+
+  /* ── TAG ROW ── */
+  .tag-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+  .tag {
+    font-size: 10px;
+    font-family: 'DM Mono', monospace;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: rgba(201,168,76,0.08);
+    border: 1px solid var(--gold-dim);
+    color: var(--gold);
+    letter-spacing: 1px;
+  }
+
+  /* ── FEEDBACK MSG ── */
+  .feedback { display: none; font-size: 12px; margin-top: 6px; font-family: 'DM Mono', monospace; letter-spacing: 0.5px; }
+  .feedback.show { display: block; }
+  .feedback.correct-msg { color: var(--green); }
+  .feedback.wrong-msg { color: var(--red); }
+
+  /* ── RESET BTN ── */
+  .reset-btn {
+    padding: 10px 20px;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    border-radius: 6px;
+    font-size: 12px;
+    cursor: pointer;
+    font-family: 'DM Mono', monospace;
+    transition: all 0.2s;
+  }
+  .reset-btn:hover { border-color: var(--gold-dim); color: var(--gold); }
+
+  /* ── DIVIDER ── */
+  .topic-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 28px 0 20px;
+  }
+  .topic-divider-line { flex: 1; height: 1px; background: var(--border); }
+  .topic-divider-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--gold);
+    letter-spacing: 2px;
+    white-space: nowrap;
+  }
+
+  /* scrollbar */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+</style>
+</head>
+<body>
+<div class="content">
+
+<!-- HEADER -->
+<header>
+  <div class="header-badge" style="font-size:13px;letter-spacing:5px;font-weight:700;padding:6px 18px;border-width:2px;">⚡ ZENITH</div>
+  <h1>GET <span>101</span> Exam Companion</h1>
+  <p style="font-size:14px;letter-spacing:1px;margin-top:6px;color:#9BB8CC;">Federal University of Allied Health Sciences, Azare &nbsp;·&nbsp; FUAHSE</p>
+  <p style="font-size:12px;margin-top:4px;color:var(--muted);">Engineer in Society · Year 1 · First Semester</p>
+  <div class="stat-row">
+    <div class="stat"><div class="stat-num">13</div><div class="stat-label">Topics</div></div>
+    <div class="stat"><div class="stat-num">130+</div><div class="stat-label">Questions</div></div>
+    <div class="stat"><div class="stat-num">65</div><div class="stat-label">Mistakes & Tricks</div></div>
+    <div class="stat"><div class="stat-num">13</div><div class="stat-label">Mnemonics</div></div>
+  </div>
+</header>
+
+<!-- TAB BAR -->
+<div class="tab-bar" id="tabBar">
+  <button class="tab-btn active" onclick="showTab(0)">📊 Overview</button>
+  <button class="tab-btn" onclick="showTab(1)">T1 · History</button>
+  <button class="tab-btn" onclick="showTab(2)">T2 · S-E-T</button>
+  <button class="tab-btn" onclick="showTab(3)">T3 · Disciplines</button>
+  <button class="tab-btn" onclick="showTab(4)">T4 · Eng Family</button>
+  <button class="tab-btn" onclick="showTab(5)">T5 · Prof Bodies</button>
+  <button class="tab-btn" onclick="showTab(6)">T6 · Ethics</button>
+  <button class="tab-btn" onclick="showTab(7)">T7 · SDGs</button>
+  <button class="tab-btn" onclick="showTab(8)">T8 · Innovation</button>
+  <button class="tab-btn" onclick="showTab(9)">T9 · Nat. Dev.</button>
+  <button class="tab-btn" onclick="showTab(10)">T10 · Safety</button>
+  <button class="tab-btn" onclick="showTab(11)">T11 · Skills</button>
+  <button class="tab-btn" onclick="showTab(12)">T12 · Drawing</button>
+  <button class="tab-btn" onclick="showTab(13)">🎯 Mock Test</button>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- PANEL 0: OVERVIEW -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="panel active" id="panel-0">
+  <div class="section-label">Start Here</div>
+  <div class="section-title">Your Exam Blueprint</div>
+  <div class="section-desc">Every topic, ranked by likelihood of appearing in your GET 101 exam. Click any topic tab above to begin.</div>
+
+  <div id="overview-items"></div>
+</div>
+
+<!-- TOPIC PANELS 1–12 will be rendered by JS -->
+<div id="topic-panels"></div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- PANEL 13: MOCK TEST -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="panel" id="panel-13">
+  <div class="section-label">Final Drill</div>
+  <div class="section-title">30-Question Mock Test</div>
+  <div class="section-desc">MCQ exam simulation. Select your answers, then check your score. Timer is optional — work at your own pace.</div>
+
+  <div class="score-box" id="mockScoreBox">
+    <div>
+      <div class="score-big" id="mockScore">0 / 0</div>
+      <div style="font-size:12px;color:var(--muted);margin-top:2px;">Questions answered</div>
+    </div>
+    <div style="display:flex;gap:10px;">
+      <button class="reset-btn" onclick="resetMock()">↺ Reset Test</button>
+    </div>
+  </div>
+  <div class="prog-bar-wrap"><div class="prog-bar" id="mockProgBar" style="width:0%"></div></div>
+
+  <div id="mockQuestions"></div>
+</div>
+
+</div><!-- /content -->
+
+<script>
+// ═══════════════════════════════════════════════════════════════
+// DATA
+// ═══════════════════════════════════════════════════════════════
+const TOPICS = [
+  {
+    id: 1,
+    title: "History, Evolution & Philosophy of Science, Engineering & Technology",
+    short: "History of Engineering",
+    priority: "hot",
+    priorityLabel: "🔴 CORE",
+    tag: "MCQ + Essay",
+    questions: [
+      { type:"mcq", text:"Which of the following best describes 'science'?", opts:["Application of knowledge to solve problems","Search for pure knowledge about natural phenomena","The tools and processes resulting from engineering","Regulation of engineering practice"], ans:0, explain:"Science is fundamentally concerned with discovery and understanding of natural laws — not application or products." },
+      { type:"mcq", text:"Who is widely regarded as the first self-proclaimed Civil Engineer?", opts:["Archimedes","Imhotep","John Smeaton","Nikola Tesla"], ans:2, explain:"John Smeaton (1724–1792) coined the term 'civil engineer' and is considered the father of civil engineering." },
+      { type:"mcq", text:"The great pyramids of Giza are an example of engineering from which era?", opts:["Medieval era","Modern era","Ancient era","Industrial revolution"], ans:2, explain:"The pyramids (~2560 BC) represent one of the earliest known feats of organised engineering — ancient era." },
+      { type:"mcq", text:"Which branch of science deals with living organisms?", opts:["Physical science","Social science","Biological science","Management science"], ans:2, explain:"Biological science studies living organisms. Physical science covers matter and energy; social science covers human behaviour." },
+      { type:"mcq", text:"The Industrial Revolution, which transformed engineering practice, began primarily in which country?", opts:["France","USA","Germany","England"], ans:3, explain:"The Industrial Revolution began in England in the late 18th century, introducing steam power and mechanised manufacturing." },
+      { type:"theory", text:"Briefly explain the philosophy of science and how it has influenced engineering thought.", explain:"Philosophy of science examines the foundations and methods of scientific knowledge. It influenced engineering by establishing systematic observation, hypothesis testing, and evidence-based design as the bedrock of engineering practice." },
+      { type:"theory", text:"Trace the science → engineering → technology progression with a Nigerian example.", explain:"Science discovers laws (e.g., principles of electromagnetism). Engineering applies them (design of power lines). Technology produces the output (NEPA/PHCN electricity grid supplying Lagos homes). Each stage builds on the previous." },
+      { type:"theory", text:"State three characteristics of the scientific method as it applies to engineering.", explain:"(1) Systematic observation of phenomena. (2) Formulation and testing of hypotheses. (3) Reproducibility — results must be replicable under the same conditions." },
+      { type:"mcq", text:"Which of these is NOT a branch of science as typically classified in Nigerian universities?", opts:["Physical sciences","Biological sciences","Engineering sciences","Social sciences"], ans:2, explain:"Engineering sciences is a discipline of engineering, not a branch of basic science. The four main branches are physical, biological, social, and management sciences." },
+      { type:"theory", text:"Why is the history of engineering important for a first-year engineering student?", explain:"Understanding history gives context: it shows how civilisations solved problems, how failures led to safer designs, and how the profession evolved standards and ethics. It also inspires national pride — Africa's ancient structures prove engineering is not foreign to us." },
+      { type:"mcq", text:"The term 'Engineer' is derived from the Latin word:", opts:["Enginerium","Ingenium","Ingenius","Engeniare"], ans:1, explain:"'Ingenium' means cleverness or natural ability. The word 'engineer' evolved from this Latin root through French." },
+      { type:"theory", text:"Differentiate between ancient, medieval, and modern engineering with one example each.", explain:"Ancient: pyramid construction (Egypt). Medieval: cathedral building, aqueducts (Rome/Europe). Modern: digital infrastructure, satellite systems, renewable energy plants." },
+      { type:"mcq", text:"Observation, experimentation, and measurement are core activities in:", opts:["Technology","Engineering","Science","Management"], ans:2, explain:"These three are the foundational activities of the scientific method, which belongs to science." },
+      { type:"theory", text:"How did the Industrial Revolution change the practice of engineering?", explain:"It shifted engineering from individual craft to professional discipline. Machines replaced manual labour; power (steam, later electric) scaled production; this created demand for trained engineers, specialised disciplines, and eventually formal professional bodies." },
+      { type:"mcq", text:"Management science is primarily concerned with:", opts:["Living organisms","Matter and energy","Human behaviour in organisations","Natural laws of physics"], ans:2, explain:"Management science applies scientific methods to understanding and improving organisational decision-making and operations." },
+    ],
+    mistakes: [
+      "Confusing science with engineering — science DISCOVERS, engineering APPLIES.",
+      "Saying technology IS engineering — technology is the OUTPUT of engineering, not the process.",
+      "Forgetting John Smeaton — many students write Archimedes or Imhotep as the first civil engineer.",
+      "Mixing up branches of science — listing engineering as a branch of science (it is not).",
+      "Giving vague history answers without specific eras (ancient/medieval/modern) or examples.",
+    ],
+    tricks: [
+      "Lecturers ask 'who coined the term civil engineer' not 'who did the most engineering' — these have different answers.",
+      "Philosophy of science questions sound like philosophy class but lecturers want engineering connections specifically.",
+      "MCQs may present 'discovery' as an option for engineering definition — it belongs to science.",
+      "The Industrial Revolution question may include 'Nigeria' as a distractor — it started in England.",
+      "'Management science' is tested as a branch of science, which surprises students who think it belongs in business school.",
+    ],
+    mnemonic: { text:"POEM: Physical, Organisms, Economics/social, Management", explain:"POEM = the four branches of science: Physical sciences, (Biological) Organisms, Economics/social sciences, Management sciences." }
+  },
+
+  {
+    id: 2,
+    title: "Relationship Between Science, Engineering and Technology",
+    short: "Science-Engineering-Technology",
+    priority: "hot",
+    priorityLabel: "🔴 CORE",
+    tag: "Most Tested Topic",
+    questions: [
+      { type:"mcq", text:"Engineering differs from science in that engineering is primarily concerned with:", opts:["Discovering new laws of nature","Applying scientific knowledge to solve practical problems","Producing academic publications","Studying human behaviour"], ans:1, explain:"Engineering APPLIES what science discovers. Science seeks knowledge; engineering turns that knowledge into solutions." },
+      { type:"mcq", text:"Which of these is the BEST example of 'technology'?", opts:["Newton's laws of motion","The design process of a bridge","A smartphone in your hand","Ohm's Law"], ans:2, explain:"Technology is the PRODUCT or tool resulting from engineering application of science. A smartphone is the tangible output." },
+      { type:"mcq", text:"Scientific discovery that led to engineering innovation includes:", opts:["Faraday's discovery of electromagnetic induction → electric generators","John Smeaton → civil engineering","COREN → regulation","SDG 9 → infrastructure"], ans:0, explain:"Faraday discovered electromagnetic induction (science) → engineers designed generators (engineering) → electricity grids exist today (technology)." },
+      { type:"mcq", text:"In the SET progression, which comes FIRST?", opts:["Technology","Engineering","Science","Innovation"], ans:2, explain:"Science → Engineering → Technology. Science discovers; engineering applies; technology is the resulting product/process." },
+      { type:"mcq", text:"The convergence of multiple engineering fields in a single system (e.g., a self-driving car) is called:", opts:["Technology transfer","Multidisciplinary engineering","Science-technology gap","Innovation chain"], ans:1, explain:"Self-driving cars combine mechanical, electrical, computer, and AI engineering — this is multidisciplinary convergence." },
+      { type:"theory", text:"With a clear table, differentiate Science, Engineering, and Technology on five points.", explain:"1. Nature: Knowledge / Application / Product. 2. Goal: Discovery / Problem-solving / Usage. 3. Output: Theory/laws / Designs/systems / Tools/processes. 4. Orientation: Theory / Practical / Operational. 5. Example: Newton's law / Bridge design / The built bridge." },
+      { type:"theory", text:"Using electricity as a case study, trace the complete S→E→T chain.", explain:"Science: Faraday discovers electromagnetic induction (law of nature). Engineering: Engineers design alternators and power grids. Technology: The electricity supply to your hostel room in FUAHSE. Clear chain — knowledge → application → product." },
+      { type:"mcq", text:"Technology can best be described as:", opts:["Pure knowledge of natural laws","The process of discovering science","The tools and processes resulting from engineering application","The regulation of engineering practice"], ans:2, explain:"Technology = the tangible tools, processes, and products that result when engineering applies scientific knowledge." },
+      { type:"theory", text:"How does innovation serve as the 'transformative link' between engineering and technology?", explain:"Innovation is the creative process that takes an engineering solution and transforms it into a commercially viable or socially impactful technology. Without innovation, a great design stays on paper — innovation is what bridges the drawing board and the marketplace." },
+      { type:"mcq", text:"Which of the following statements is TRUE?", opts:["All scientists are engineers","All engineers are scientists","Engineering depends on scientific principles","Technology produces scientific laws"], ans:2, explain:"Engineering depends on and applies scientific principles — but they are distinct fields. Scientists and engineers have different roles." },
+      { type:"theory", text:"Give two examples from Nigeria where a scientific discovery led to an engineering innovation.", explain:"1. Discovery of petroleum chemistry → Petroleum engineering → NNPC refineries. 2. Discovery of solar photovoltaic science → Solar panel engineering → Off-grid solar installations in rural Nigeria (NEPA alternatives)." },
+      { type:"mcq", text:"Which field PRODUCES technology as an output?", opts:["Pure science","Engineering","Social science","Management"], ans:1, explain:"Engineering applies science and produces technology as its tangible output." },
+      { type:"theory", text:"'Science without engineering is incomplete; engineering without science is impossible.' Discuss.", explain:"Science alone produces knowledge that sits unused. Engineering requires scientific laws to design reliable systems. Together, they complete the innovation cycle. The statement emphasises interdependence: neither field can fully serve society in isolation." },
+      { type:"mcq", text:"Mechatronics is an example of:", opts:["Pure science","A single engineering discipline","A multidisciplinary/emerging engineering field","Technology only"], ans:2, explain:"Mechatronics combines mechanical, electronic, and computer engineering — a prime example of multidisciplinary convergence." },
+      { type:"mcq", text:"Which correctly matches concept to definition?", opts:["Science = application; Technology = knowledge","Engineering = discovery; Science = product","Science = knowledge; Engineering = application; Technology = product","Technology = application; Engineering = product"], ans:2, explain:"The canonical definition: Science (knowledge/discovery) → Engineering (application) → Technology (product/process)." },
+    ],
+    mistakes: [
+      "Writing that 'engineering and technology are the same thing' — they are distinct stages.",
+      "Saying science is 'practical' and engineering is 'theoretical' — it is the REVERSE.",
+      "Failing to show the chain in essay answers — always go S→E→T with examples.",
+      "Describing innovation as a synonym for technology — innovation is the BRIDGE, not the destination.",
+      "Not using Nigerian examples in theory questions — lecturers reward local context (NEPA, NNPC, Lekki bridge).",
+    ],
+    tricks: [
+      "MCQs give definitions that look correct for multiple options — the keyword is 'PRIMARY purpose.'",
+      "Trick: 'Technology produces science' — this is FALSE. Technology USES science.",
+      "'Innovation IS technology' — false. Innovation is the PROCESS that CREATES new technology.",
+      "Lecturers sometimes ask 'what comes LAST in the SET chain' — it's technology, not engineering.",
+      "Scenario questions: 'A scientist discovers a new alloy. What is the NEXT step?' — engineering application.",
+    ],
+    mnemonic: { text:"SET in Order: Science EXPLORES, Engineering EXPLOITS, Technology EXPORTS", explain:"Science EXPLORES (discovers laws). Engineering EXPLOITS (applies them). Technology EXPORTS (delivers the product to society)." }
+  },
+
+  {
+    id: 3,
+    title: "Introduction to Engineering Disciplines",
+    short: "Eng. Disciplines",
+    priority: "high",
+    priorityLabel: "🟡 IMPORTANT",
+    tag: "MCQ + Matching",
+    questions: [
+      { type:"mcq", text:"Which engineering discipline focuses primarily on the design of roads, bridges, and buildings?", opts:["Mechanical","Electrical","Civil","Chemical"], ans:2, explain:"Civil engineering deals with infrastructure — roads, bridges, dams, buildings, water supply systems." },
+      { type:"mcq", text:"Biomedical engineering is best described as:", opts:["Engineering for agriculture","Application of engineering principles to medicine and healthcare","Design of electrical power systems","Study of chemical reactions in industry"], ans:1, explain:"Biomedical engineering applies engineering to develop medical devices, diagnostic equipment, prosthetics, and hospital systems." },
+      { type:"mcq", text:"Which discipline is MOST relevant to FUAHSE students in engineering?", opts:["Petroleum engineering","Agricultural engineering","Biomedical engineering","Aerospace engineering"], ans:2, explain:"FUAHSE is a health sciences university — biomedical engineering (medical devices, hospital systems) is the most directly relevant discipline." },
+      { type:"mcq", text:"Mechatronics is a combination of which disciplines?", opts:["Civil and Chemical","Mechanical, Electronics, and Computer","Agricultural and Electrical","Biomedical and Aerospace"], ans:1, explain:"Mechatronics integrates mechanical engineering, electronics, and computer engineering to create intelligent systems (e.g., robots)." },
+      { type:"mcq", text:"Agricultural engineering applies engineering to:", opts:["Drug manufacturing","Farming, food processing, and rural infrastructure","Power generation","Software development"], ans:1, explain:"Agricultural engineering covers farm machinery, irrigation, food processing equipment, and rural water/energy systems." },
+      { type:"theory", text:"List SIX major engineering disciplines and state one key function of each.", explain:"Civil (infrastructure), Mechanical (machines), Electrical (power), Chemical (industrial processes), Computer (software/hardware), Biomedical (medical devices). Agricultural, Petroleum, and Aerospace are also valid." },
+      { type:"theory", text:"How do engineering disciplines relate to Nigeria's national development needs?", explain:"Civil → roads and housing. Electrical → power supply (end NEPA problem). Chemical → refining local petroleum. Agricultural → food security. Biomedical → healthcare infrastructure. Each discipline directly addresses a known Nigerian challenge." },
+      { type:"mcq", text:"AI engineering is an example of:", opts:["An ancient engineering discipline","A multidisciplinary and emerging field","A branch of pure science","A social science application"], ans:1, explain:"AI engineering is a new, multidisciplinary field drawing from computer science, mathematics, statistics, and domain engineering." },
+      { type:"theory", text:"Differentiate civil engineering from mechanical engineering with examples from Nigeria.", explain:"Civil: design of fixed structures — Lagos–Ibadan expressway, Lekki bridge. Mechanical: design of moving systems and machines — engines in Dangote Cement plants, oil pumps. Civil = static; mechanical = dynamic/moving." },
+      { type:"mcq", text:"Which engineering discipline would be most involved in designing a water treatment plant?", opts:["Aerospace","Computer","Chemical/Environmental","Agricultural"], ans:2, explain:"Chemical and environmental engineering handle water treatment — applying chemistry, fluid dynamics, and process design." },
+      { type:"theory", text:"What is the significance of choosing the right engineering specialisation?", explain:"Different specialisations open different career paths and serve different societal needs. Choosing based on national development context (like biomedical for health systems or civil for infrastructure) aligns personal career with public good — and improves employability." },
+      { type:"mcq", text:"Computer engineering primarily focuses on:", opts:["Designing physical roads","Hardware and software systems","Agricultural irrigation","Chemical plant design"], ans:1, explain:"Computer engineering covers computer hardware design, embedded systems, software engineering, and digital systems." },
+      { type:"theory", text:"Explain the concept of a multidisciplinary engineering field. Give two examples.", explain:"A multidisciplinary field combines knowledge from multiple engineering disciplines to solve complex problems. Examples: (1) Mechatronics = mechanical + electronics + computing. (2) Bioengineering = biology + mechanical + electrical + chemical engineering." },
+      { type:"mcq", text:"Which branch focuses on energy conversion, electrical machines, and power systems?", opts:["Civil","Agricultural","Electrical","Chemical"], ans:2, explain:"Electrical engineering covers power systems, transformers, generators, motors — the systems that generate and distribute electricity." },
+      { type:"mcq", text:"The scope of chemical engineering includes:", opts:["Bridge construction","Petroleum refining, drug manufacturing, and food processing","Software development","Airport design"], ans:1, explain:"Chemical engineering applies chemistry to design industrial processes for transforming raw materials — oil refining, pharmaceuticals, food production." },
+    ],
+    mistakes: [
+      "Confusing civil and mechanical engineering — civil = structures/infrastructure; mechanical = machines/motion.",
+      "Forgetting biomedical engineering exists — especially critical for FUAHSE students.",
+      "Listing only 3–4 disciplines when asked to 'list major branches' — aim for at least 6.",
+      "Not relating disciplines to Nigerian examples in essays — generic answers lose marks.",
+      "Treating computer science and computer engineering as identical — they overlap but have different focuses.",
+    ],
+    tricks: [
+      "Lecturers ask which discipline is 'most relevant to FUAHSE' — biomedical, not general engineering.",
+      "'Mechatronics combines mechanical and electrical' is a partial answer — add COMPUTER engineering.",
+      "MCQs may use 'environmental engineering' for water treatment — accept it as chemical/environmental.",
+      "Essay asks 'how do disciplines serve national development' — don't just list disciplines; link each one to a Nigeria problem.",
+      "'AI engineering' may be labelled as 'not a real engineering field' — it IS an emerging multidisciplinary field.",
+    ],
+    mnemonic: { text:"Can My Electrical Chemistry Book Accommodate Petroleum?", explain:"Civil, Mechanical, Electrical, Chemical, Biomedical, Agricultural, Petroleum — the major disciplines in order." }
+  },
+
+  {
+    id: 4,
+    title: "The Engineering Profession and Family",
+    short: "Engineering Family",
+    priority: "hot",
+    priorityLabel: "🔴 CORE",
+    tag: "Very High Yield",
+    questions: [
+      { type:"mcq", text:"A holder of a B.Eng (Bachelor of Engineering) degree is classified in the engineering family as:", opts:["Craftsman","Technician","Technologist","Engineer"], ans:3, explain:"A university B.Eng/B.Sc graduate is classified as an Engineer — the highest rung of the engineering family hierarchy." },
+      { type:"mcq", text:"Which qualification is required to be classified as an Engineering Technologist?", opts:["B.Eng from university","HND from polytechnic","OND from polytechnic","Apprenticeship certificate"], ans:1, explain:"A Higher National Diploma (HND) from a polytechnic places one at the Technologist level." },
+      { type:"mcq", text:"The role of a craftsman in engineering is best described as:", opts:["Design and supervision of projects","Implementation and testing","Skilled manual work based on practical training","Maintenance of complex systems"], ans:2, explain:"Craftsmen perform skilled manual work — they are trained through trade centres, technical schools, or apprenticeships." },
+      { type:"mcq", text:"Which member of the engineering family has primary responsibility for DESIGN and SUPERVISION?", opts:["Craftsman","Technician","Technologist","Engineer"], ans:3, explain:"The Engineer (B.Eng degree holder) bears primary responsibility for conceptual design, analysis, and supervision of engineering projects." },
+      { type:"mcq", text:"An OND (Ordinary National Diploma) holder is classified as:", opts:["Engineer","Technologist","Technician","Craftsman"], ans:2, explain:"OND from polytechnic or NTC (National Technical Certificate) qualifies one as a Technician." },
+      { type:"theory", text:"Draw and explain the engineering family hierarchy, stating qualifications and roles at each level.", explain:"Engineer (B.Eng/B.Sc – Design & Supervision) → Technologist (HND – Implementation & Application) → Technician (OND/NTC – Testing & Maintenance) → Craftsman (Trade/Apprenticeship – Skilled Manual Work). Each level supports those above it." },
+      { type:"theory", text:"Differentiate clearly between an Engineering Technologist and an Engineering Technician.", explain:"Technologist (HND): Plans and oversees practical implementation; bridges design and execution; more senior. Technician (OND): Tests, maintains, and repairs equipment; works under technologist/engineer supervision. Key difference: qualification level and scope of responsibility." },
+      { type:"mcq", text:"Career progression in the engineering family typically moves from:", opts:["Engineer → Craftsman → Technician","Craftsman → Technician → Technologist → Engineer","Technician → Engineer → Craftsman","Engineer → Technologist → Craftsman"], ans:1, explain:"Progression goes upward: Craftsman → Technician → Technologist → Engineer, usually through increasing educational attainment." },
+      { type:"theory", text:"Why is it important to distinguish between the levels of the engineering family?", explain:"Different levels have different legal responsibilities, scopes of practice, and salary expectations. Confusion leads to unqualified persons taking on work beyond their competence — a safety and legal risk. COREN regulates these distinctions." },
+      { type:"mcq", text:"Which of these is NOT an accurate description of a Technician's role?", opts:["Maintenance of equipment","Testing of systems","Conceptual design of new structures","Repair of mechanical components"], ans:2, explain:"Conceptual design belongs to the Engineer level. Technicians focus on maintenance, testing, and repair work." },
+      { type:"theory", text:"Explain three career development pathways available to an engineering graduate in Nigeria.", explain:"(1) COREN registration → licensed professional practice. (2) Postgraduate study → specialisation and academia. (3) Entrepreneurship → setting up an engineering firm. Additionally: NSE membership for professional networking and CPD." },
+      { type:"mcq", text:"The historical development of the engineering profession is linked to:", opts:["Colonial administration of Nigeria","Industrialisation and formalisation of engineering knowledge","The discovery of crude oil","The writing of the Nigerian constitution"], ans:1, explain:"Industrialisation in the 18th–19th century created demand for systematically trained engineers, leading to formal professional structures." },
+      { type:"mcq", text:"An engineer who has wide experience and has risen through the ranks of the profession is termed:", opts:["Senior craftsman","Graduate engineer","Experienced/seasoned professional","Technologist fellow"], ans:2, explain:"Senior/experienced professionals are engineers who have accumulated years of practice and may hold leadership roles or fellowship in engineering societies." },
+      { type:"theory", text:"State five competencies expected of a qualified engineer.", explain:"(1) Technical problem-solving. (2) Project management and supervision. (3) Communication of technical information. (4) Ethical decision-making. (5) Continuous professional development. Also: leadership, teamwork, digital skills." },
+      { type:"mcq", text:"What distinguishes an engineer from a technologist in terms of function?", opts:["Engineers do manual work; technologists design","Engineers design and supervise; technologists implement and apply","Technologists have higher qualifications","There is no difference"], ans:1, explain:"Engineers lead design and supervision; technologists execute and implement. Qualification and function differ at each level." },
+    ],
+    mistakes: [
+      "Swapping Technologist and Technician — Technologist = HND (higher), Technician = OND (lower).",
+      "Saying craftsmen are 'unskilled' — they are SKILLED workers, just through practical/trade training.",
+      "Forgetting that Engineers bear PRIMARY legal and professional responsibility for design.",
+      "Listing only 2 levels of the hierarchy instead of all 4.",
+      "Confusing 'experienced professional' with 'technologist' in MCQ distractors.",
+    ],
+    tricks: [
+      "'A polytechnic graduate' — could be HND (technologist) OR OND (technician). Watch for which level the question specifies.",
+      "Trick MCQ: 'Which level bears responsibility for public safety?' — Engineer, not any other level.",
+      "'Implementation' is the keyword for Technologist; 'maintenance/testing' for Technician — lecturers test this vocabulary.",
+      "Essay may ask you to 'trace career progression' — don't just list levels; show the pathway from bottom to top.",
+      "Some papers ask 'entry requirement' for each level — memorise: B.Eng, HND, OND, Trade cert.",
+    ],
+    mnemonic: { text:"Every Tiger Tames Cubs (Bottom to Top: Craftsman, Technician, Technologist, Engineer)", explain:"Craftsman → Technician → Technologist → Engineer. Or reverse: Engineers Train Talented Craftsmen." }
+  },
+
+  {
+    id: 5,
+    title: "Professional Bodies and Societies",
+    short: "Professional Bodies",
+    priority: "hot",
+    priorityLabel: "🔴 CORE",
+    tag: "Acronym Heavy",
+    questions: [
+      { type:"mcq", text:"COREN stands for:", opts:["Council of Regulation for Engineering in Nigeria","Council for the Regulation of Engineering in Nigeria","Corporate Regulation for Engineering Nationally","Committee of Registered Engineers Nigeria"], ans:1, explain:"COREN = Council for the Regulation of Engineering in Nigeria. It is the statutory (government-backed) body that licenses and regulates engineering practice." },
+      { type:"mcq", text:"Which body has LEGAL authority to prosecute engineers for professional misconduct in Nigeria?", opts:["NSE","IEEE","COREN","NAET"], ans:2, explain:"COREN is the statutory regulator — it can sanction, suspend, or prosecute engineers. NSE is voluntary and professional, not regulatory." },
+      { type:"mcq", text:"NSE stands for:", opts:["Nigerian Society of Educators","National Standards Establishment","Nigerian Society of Engineers","National Systems Engineering"], ans:2, explain:"NSE = Nigerian Society of Engineers. It is a voluntary professional body focused on welfare, networking, and technical development of engineers." },
+      { type:"mcq", text:"IEEE is an international body primarily concerned with:", opts:["Civil and structural engineering","Electrical and electronics engineering","Chemical engineering","Biomedical regulation"], ans:1, explain:"IEEE = Institute of Electrical and Electronics Engineers. It is the world's largest technical professional organisation for electrical/electronics engineers." },
+      { type:"mcq", text:"Membership grades in engineering societies typically include, in ascending order:", opts:["Fellow → Full Member → Associate → Student","Student → Associate → Full Member → Fellow","Student → Fellow → Associate → Full Member","Full Member → Student → Fellow → Associate"], ans:1, explain:"The standard progression: Student → Graduate/Associate → Full Member → Fellow. Fellow is the highest honorary grade." },
+      { type:"theory", text:"Distinguish between COREN and NSE in terms of their nature, functions, and authority.", explain:"COREN: Statutory/government body. Functions: registration, licensing, discipline, prosecution of misconduct. Authority: legal. NSE: Voluntary professional body. Functions: welfare, technical CPD, advocacy, networking. Authority: professional, not legal. Both are important but serve different roles." },
+      { type:"theory", text:"List FIVE international engineering professional bodies and state the specific engineering field each represents.", explain:"IEEE (Electrical/Electronics), ASME (Mechanical), ASCE (Civil), IChemE (Chemical), NSPE (Professional Engineering USA). Bonus: IMechE (UK Mechanical), ICE (Civil Engineering UK)." },
+      { type:"mcq", text:"ASME stands for:", opts:["Association of Senior Mechanical Engineers","American Society of Mechanical Engineers","African Society for Modern Engineering","Accredited Society of Machine Engineering"], ans:1, explain:"ASME = American Society of Mechanical Engineers. It sets global standards for mechanical engineering equipment and practice." },
+      { type:"theory", text:"Why is professional registration with COREN important for engineering practice in Nigeria?", explain:"Without COREN registration, an engineer cannot legally practice in Nigeria. It protects the public from unqualified practitioners, gives engineers legal standing to sign drawings, bid for contracts, and operate a firm. It is a legal requirement under the COREN Act." },
+      { type:"mcq", text:"NAET in Nigeria stands for:", opts:["National Association of Engineering Technologists","Nigerian Association of Engineering Teachers","National Academy for Engineering Technology","Nigerian Authority for Engineering Testing"], ans:0, explain:"NAET = Nigerian Association of Engineering Technologists — the professional body for HND-level technologists." },
+      { type:"mcq", text:"ASCE is the professional body for:", opts:["Chemical engineers","Civil engineers","Computer engineers","Agricultural engineers"], ans:1, explain:"ASCE = American Society of Civil Engineers — one of the oldest engineering societies globally, for civil engineering practice." },
+      { type:"theory", text:"What are THREE main functions of professional engineering bodies?", explain:"(1) Regulation and standards-setting for safe practice. (2) Advocacy for the profession with government and public. (3) Professional development — CPD programmes, workshops, conferences to keep engineers current." },
+      { type:"mcq", text:"A student member of NSE who has graduated and not yet achieved full professional status is a:", opts:["Fellow","Full Member","Graduate/Associate Member","Craftsman"], ans:2, explain:"Graduate or Associate Member is the transition grade between student membership and full professional membership." },
+      { type:"theory", text:"What sector-specific engineering bodies exist in Nigeria beyond COREN and NSE?", explain:"Examples: Nigerian Society of Chemical Engineers (NSChE), Society of Petroleum Engineers Nigeria (SPE Nigeria), Nigerian Institution of Civil Engineers (NICE). Each serves a specialised engineering sector." },
+      { type:"mcq", text:"IChemE is an international body for:", opts:["Civil engineers","Chemical engineers","Computer engineers","Electrical engineers"], ans:1, explain:"IChemE = Institution of Chemical Engineers — the global professional body for chemical, biochemical, and process engineers." },
+    ],
+    mistakes: [
+      "Saying COREN and NSE are the same — COREN is statutory (legal power), NSE is voluntary (professional).",
+      "Confusing acronyms under exam pressure — NAET, ASCE, ASME, IChemE all look similar.",
+      "Forgetting that COREN registration is a LEGAL requirement, not just professional courtesy.",
+      "Listing only Nigerian bodies when asked for 'professional bodies' — include international ones.",
+      "Getting membership grades in wrong order — Student comes FIRST, Fellow comes LAST.",
+    ],
+    tricks: [
+      "'Regulate' and 'prosecute' keywords = COREN. 'Welfare' and 'development' keywords = NSE.",
+      "MCQ trap: 'Which body oversees the NSE?' — no body oversees NSE; COREN regulates practice, not the NSE.",
+      "'Global/international' in the question = IEEE, ASME, ASCE, IChemE, NSPE — not COREN.",
+      "Trick: 'The highest grade of membership in engineering societies' = Fellow, not Full Member.",
+      "Essay may ask 'importance of professional bodies' — cover regulation, standards, AND development; one alone scores low.",
+    ],
+    mnemonic: { text:"COREN Carries Big Sticks; NSE Nurtures Soft Skills", explain:"COREN = regulatory power (big stick — can prosecute). NSE = professional welfare (soft skills — supports engineers' growth)." }
+  },
+
+  {
+    id: 6,
+    title: "Engineers Code of Conduct and Ethics",
+    short: "Ethics",
+    priority: "hot",
+    priorityLabel: "🔴 CORE",
+    tag: "Essay Certain",
+    questions: [
+      { type:"mcq", text:"The MOST important fundamental canon of engineering ethics is:", opts:["Loyalty to employer","Public safety, health, and welfare","Financial profitability","Technical innovation"], ans:1, explain:"Public safety, health, and welfare is universally recognised as the paramount (most important) canon of engineering ethics." },
+      { type:"mcq", text:"Engineering ethics refers to:", opts:["Rules for maximising profit in engineering businesses","A set of moral principles guiding engineers' professional conduct","Laws governing engineering construction costs","Guidelines for writing engineering reports"], ans:1, explain:"Engineering ethics = moral principles and professional standards that guide how engineers behave in their practice." },
+      { type:"mcq", text:"If an engineer discovers a structural defect in a building that endangers occupants, the FIRST ethical obligation is to:", opts:["Ignore it to protect the client's interests","Report it to protect public safety","Fix it secretly without reporting","Request more pay before acting"], ans:1, explain:"Public safety comes first. The engineer must disclose and act to protect occupants — even if the client or employer objects." },
+      { type:"mcq", text:"The principle of 'competence' in engineering ethics means:", opts:["Always charging competitive rates","Only performing work within your area of expertise and qualification","Being faster than colleagues","Having the most modern equipment"], ans:1, explain:"Competence means engineers must only undertake work they are qualified to do. Practising outside competence is unethical and dangerous." },
+      { type:"mcq", text:"Which of these is an example of an UNETHICAL engineering act?", opts:["Reporting a design flaw to the client","Signing drawings you did not prepare","Recommending a safer but costlier material","Advising a client of limitations"], ans:1, explain:"Signing documents you did not prepare is dishonest and a serious ethical breach — it could result in COREN sanctions." },
+      { type:"theory", text:"Define engineering ethics and explain why it is important in Nigeria's engineering practice.", explain:"Engineering ethics: the system of moral principles governing engineers' professional behaviour. Importance in Nigeria: infrastructure failures (collapsed buildings, bridge failures) are often linked to ethical breaches — use of substandard materials, falsified drawings. Ethics enforces accountability and protects public lives." },
+      { type:"theory", text:"State and explain FIVE fundamental canons of engineering ethics.", explain:"1. Hold public safety, health, and welfare paramount. 2. Practise only in areas of competence. 3. Act with honesty and integrity. 4. Act as a faithful agent of each employer within ethical limits. 5. Avoid deceptive acts. Also: maintain professional knowledge; uphold the dignity of the profession." },
+      { type:"mcq", text:"Engineering literacy, as part of ethics, means the ability to:", opts:["Speak many languages","Read, interpret, and produce technical documents correctly","Manage financial accounts","Design software applications"], ans:1, explain:"Engineering literacy = reading engineering drawings, specifications, and technical reports accurately — a professional and ethical requirement." },
+      { type:"theory", text:"Analyse a case where ethical failure in engineering led to harm. Use a Nigerian or global example.", explain:"Nigeria example: building collapses in Lagos/Enugu — often caused by engineers approving substandard construction for bribes. Global example: Challenger Space Shuttle (1986) — engineers warned about O-ring failure; management overrode them; seven astronauts died. Lesson: public safety must override pressure from employers." },
+      { type:"mcq", text:"An employer asks an engineer to sign drawings the engineer did not prepare. The correct ethical response is:", opts:["Sign to maintain employment","Refuse — this is dishonest and unethical","Sign and report later","Sign only if paid extra"], ans:1, explain:"Refusing is the only ethical option. Signing documents you didn't prepare is a form of fraud and violates the honesty and integrity canon." },
+      { type:"theory", text:"What are the consequences of unethical behaviour for a registered engineer in Nigeria?", explain:"COREN can: (1) issue a formal warning, (2) suspend the engineer's licence, (3) revoke registration permanently, (4) refer for criminal prosecution. Reputation is also destroyed and civil lawsuits may follow from harmed parties." },
+      { type:"mcq", text:"Which ethical framework asks: 'What action produces the greatest good for the greatest number?'", opts:["Deontological ethics","Virtue ethics","Utilitarian ethics","Contractual ethics"], ans:2, explain:"Utilitarianism evaluates actions by their outcomes — maximising benefit for the most people. It is one framework used in engineering ethical decisions." },
+      { type:"theory", text:"What does it mean for an engineer to 'act as a faithful agent' of their employer?", explain:"It means serving the employer's legitimate interests honestly and competently — but ONLY within ethical and legal bounds. If the employer demands something unethical (e.g., falsify data), the engineer's primary duty to public safety overrides employer loyalty." },
+      { type:"mcq", text:"Public safety is considered paramount in engineering ethics because:", opts:["Engineers are paid by the public","Engineers design systems that affect people's lives and safety","Ethics is a legal requirement","All professions prioritise safety"], ans:1, explain:"Engineers create bridges, buildings, hospitals, and power systems. Failures can kill. Public safety is therefore the non-negotiable first principle." },
+      { type:"mcq", text:"Which canon covers an engineer's obligation to maintain current knowledge and skills?", opts:["Honesty","Competence","Integrity","Advocacy"], ans:1, explain:"Competence includes keeping knowledge current through CPD (Continuous Professional Development) — practising outdated methods is incompetent and unethical." },
+    ],
+    mistakes: [
+      "Not knowing which canon is PARAMOUNT — always public safety. Always.",
+      "Treating employer loyalty as the highest duty — it is NOT; public safety overrides employer instructions.",
+      "Vague ethics essays with no examples — 'an engineer should be good' scores zero; give specific canons and Nigerian cases.",
+      "Confusing 'engineering literacy' with general language literacy — it specifically means technical document reading.",
+      "Not knowing the consequences of ethical breaches — COREN suspension, licence revocation, prosecution.",
+    ],
+    tricks: [
+      "'Primary/paramount duty of an engineer' = public safety. Even if options include employer or government.",
+      "Trick scenario: engineer told to falsify data for a client — must refuse. Employer loyalty never overrides ethics.",
+      "'Competence' questions may offer 'skill' as a synonym — both are acceptable, but the official canon word is 'competence.'",
+      "Case study questions: always identify (1) the ethical breach, (2) the canon violated, (3) the consequence. Three-part answer.",
+      "Lecturers include 'financial profitability' in MCQ options as a distractor — it is NEVER a fundamental canon.",
+    ],
+    mnemonic: { text:"SHIP: Safety · Honesty · Integrity · Proficiency (Competence)", explain:"The four core ethical canons: Safety (public safety paramount), Honesty, Integrity, Proficiency/Competence. Remember your SHIP before you sail into engineering practice." }
+  },
+
+  {
+    id: 7,
+    title: "Sustainable Development Goals (SDGs)",
+    short: "SDGs",
+    priority: "hot",
+    priorityLabel: "🔴 CORE",
+    tag: "5+ Questions Guaranteed",
+    questions: [
+      { type:"mcq", text:"The Sustainable Development Goals (SDGs) were adopted as part of which UN agenda?", opts:["UN 2000 Agenda","UN 1992 Earth Summit","UN 2030 Agenda","UN 2015 Climate Accord"], ans:2, explain:"The SDGs are part of the UN 2030 Agenda for Sustainable Development, adopted in September 2015 by all 193 UN member states." },
+      { type:"mcq", text:"How many SDGs are there in total?", opts:["10","15","17","20"], ans:2, explain:"There are exactly 17 Sustainable Development Goals. Memorise this — it is tested directly." },
+      { type:"mcq", text:"SDG 9 focuses on:", opts:["Zero hunger","Clean water and sanitation","Industry, innovation, and infrastructure","Affordable and clean energy"], ans:2, explain:"SDG 9 = Industry, Innovation, and Infrastructure. This is considered the 'Engineering SDG' — most directly relevant to engineers." },
+      { type:"mcq", text:"Which SDG is most directly concerned with electricity and renewable energy?", opts:["SDG 6","SDG 7","SDG 9","SDG 13"], ans:1, explain:"SDG 7 = Affordable and Clean Energy. This covers electricity access, renewable energy, and energy efficiency." },
+      { type:"mcq", text:"SDG 6 specifically addresses:", opts:["Climate action","Industry and innovation","Clean water and sanitation","Sustainable cities"], ans:2, explain:"SDG 6 = Clean Water and Sanitation — covering drinking water access, wastewater treatment, and water resource management." },
+      { type:"theory", text:"Identify and explain FIVE SDGs most relevant to engineering practice.", explain:"SDG 6 (Clean Water – water engineering), SDG 7 (Clean Energy – power engineering), SDG 9 (Infrastructure/Innovation – all engineering), SDG 11 (Sustainable Cities – urban/civil engineering), SDG 13 (Climate Action – environmental engineering). Each requires engineering solutions to achieve." },
+      { type:"theory", text:"Explain the role of engineers as implementers of the SDGs, using SDG 9 as a primary example.", explain:"Engineers don't just study the SDGs — they BUILD the solutions. SDG 9 example: engineers design roads (infrastructure), build factories (industry), and develop new technologies (innovation). Without engineers, SDG 9 remains a document. Engineers translate policy into physical reality." },
+      { type:"mcq", text:"SDG 11 focuses on:", opts:["Affordable clean energy","Sustainable cities and communities","Climate action","Life below water"], ans:1, explain:"SDG 11 = Sustainable Cities and Communities — covering urban planning, housing, transport, and resilient city design." },
+      { type:"theory", text:"Link the SDGs to Nigeria's development priorities.", explain:"Nigeria needs: power (SDG 7 – solve NEPA crisis), roads/bridges (SDG 9 – infrastructure deficit), clean water (SDG 6 – Northern Nigeria water crisis), urban planning (SDG 11 – Lagos overcrowding), climate adaptation (SDG 13 – flooding in Benue/Delta states). SDGs ARE Nigeria's engineering agenda." },
+      { type:"mcq", text:"SDG 13 is concerned with:", opts:["Zero hunger","Climate action","Gender equality","Quality education"], ans:1, explain:"SDG 13 = Climate Action — addressing greenhouse gas emissions, global warming, and climate resilience. Engineers contribute through green building, renewable energy, and sustainable infrastructure." },
+      { type:"theory", text:"Why are knowledge institutions (universities) important for achieving the SDGs?", explain:"Universities train the engineers and scientists who implement SDG solutions. Research at universities generates the technologies needed. FUAHSE itself contributes by training health science and engineering professionals who advance SDGs 3, 6, 7, and 9 in Nigeria." },
+      { type:"mcq", text:"Which SDG directly calls for 'industry, innovation, and infrastructure'?", opts:["SDG 4","SDG 7","SDG 9","SDG 11"], ans:2, explain:"SDG 9 specifically calls for resilient infrastructure, inclusive industrialisation, and fostering innovation." },
+      { type:"theory", text:"How does engineering education at 100L contribute to the SDGs?", explain:"GET 101 introduces future engineers to the SDG framework so they understand their professional responsibility. Engineers who understand SDGs will design roads that last (SDG 9), build water systems (SDG 6), and push for clean energy (SDG 7) — shaping Nigeria's 2030 trajectory." },
+      { type:"mcq", text:"In which year were the SDGs adopted by the United Nations?", opts:["2000","2010","2012","2015"], ans:3, explain:"The SDGs were adopted in September 2015 at the UN Sustainable Development Summit in New York." },
+      { type:"mcq", text:"Which SDG should engineers in Benue State (frequently flooded) prioritise?", opts:["SDG 1 (No Poverty)","SDG 13 (Climate Action)","SDG 4 (Quality Education)","SDG 16 (Peace & Justice)"], ans:1, explain:"SDG 13 (Climate Action) directly addresses flooding and climate resilience — Benue's flooding crisis is a climate/engineering problem." },
+    ],
+    mistakes: [
+      "Writing '16 SDGs' or '18 SDGs' — there are exactly 17.",
+      "Confusing SDG 7 (Energy) and SDG 9 (Infrastructure/Innovation) — both are engineering-related; know both.",
+      "Forgetting the year of SDG adoption — 2015, not 2000 (that was the MDGs).",
+      "Saying engineers 'support' SDGs — they IMPLEMENT them. Use active language.",
+      "Not knowing SDG 11 (Sustainable Cities) — students focus on 6, 7, 9 and forget 11 and 13.",
+    ],
+    tricks: [
+      "'The engineering SDG' = SDG 9. If any question asks which ONE SDG is most relevant to engineering, answer SDG 9.",
+      "MDGs (Millennium Development Goals, 2000) vs SDGs (2015) — lecturers test this distinction.",
+      "FUAHSE-specific: SDG 3 (Good Health and Well-being) may appear alongside the standard 5 engineering SDGs.",
+      "'Engineers should care about climate' = SDG 13 specifically. Not SDG 9.",
+      "Number tricks: SDG 6 = Water (6 letters in 'water'). SDG 7 = Energy (7 days of power we wish we had). SDG 9 = Infrastructure (9 letters approximate).",
+    ],
+    mnemonic: { text:"We Enjoy Infrastructure Cities' Climate: SDGs 6·7·9·11·13", explain:"W=Water(6), E=Energy(7), I=Infrastructure(9), C=Cities(11), C=Climate(13). The 5 engineering SDGs. WE ICC." }
+  },
+
+  {
+    id: 8,
+    title: "Innovation, Infrastructure and Policy",
+    short: "Innovation & Policy",
+    priority: "high",
+    priorityLabel: "🟡 IMPORTANT",
+    tag: "Essay Focus",
+    questions: [
+      { type:"mcq", text:"Incremental innovation refers to:", opts:["A radical breakthrough that disrupts entire industries","Small, continuous improvements to existing products or processes","Transfer of technology between countries","Building new infrastructure from scratch"], ans:1, explain:"Incremental innovation = gradual improvements (e.g., successive generations of mobile phones getting slightly better)." },
+      { type:"mcq", text:"Technology transfer is BEST defined as:", opts:["Moving engineers between universities","The process of sharing or acquiring technology from one entity/country to another","Designing new technologies from scratch","Buying foreign engineering equipment"], ans:1, explain:"Technology transfer = the process by which technology developed in one context (country, organisation) is adopted and applied in another." },
+      { type:"mcq", text:"Disruptive innovation refers to:", opts:["Gradual product improvements","A new innovation that fundamentally changes an industry or market","Repairing broken infrastructure","Government policy changes"], ans:1, explain:"Disruptive innovation creates a new market and eventually overturns the existing one (e.g., mobile phones disrupting landlines; solar power disrupting grid dependency)." },
+      { type:"mcq", text:"Which of the following is a CHALLENGE to technology transfer in Nigeria?", opts:["Excess of local engineers","High cost of imported technology and limited local adaptation capacity","Too many patents","Overdependence on local materials"], ans:1, explain:"Nigeria faces: high acquisition costs, lack of local capacity to maintain/adapt imported tech, inadequate R&D investment, and brain drain of engineers." },
+      { type:"mcq", text:"Architectural innovation refers to:", opts:["Innovation in building design only","Reconfiguring how existing technologies are combined to create new systems","Gradual improvements to a product","Disruptive market changes"], ans:1, explain:"Architectural innovation = using existing components in new ways/configurations. Example: smartphones combined existing technologies (camera, phone, computer) in a new architecture." },
+      { type:"theory", text:"Differentiate between incremental, disruptive, and architectural innovation with a Nigerian example of each.", explain:"Incremental: successive upgrades to Nigerian Breweries products. Disruptive: mobile money (like OPay) disrupting traditional banking. Architectural: combining solar, battery storage, and IoT for smart Nigerian off-grid homes — new configuration of existing tech." },
+      { type:"theory", text:"Explain technology transfer and discuss TWO challenges facing it in Nigeria.", explain:"Technology transfer: acquiring and applying technology developed elsewhere. Challenges: (1) Cost — foreign technology is expensive and Nigeria has limited forex. (2) Capacity — local engineers may lack skills to maintain/adapt imported technology, creating dependency on foreign experts." },
+      { type:"mcq", text:"International cooperation in engineering is important because:", opts:["It allows Nigeria to copy other nations","It enables sharing of knowledge, expertise, and resources to solve complex global problems","It reduces the need for local engineers","It replaces the need for professional bodies"], ans:1, explain:"International cooperation allows technology/knowledge sharing, joint research, and solving cross-border problems (like flooding, oil spills, climate change) more effectively." },
+      { type:"theory", text:"What is the role of policy and regulatory frameworks in engineering practice?", explain:"Policy: government rules guiding what engineers can build and how (building codes, environmental regulations, local content policy). Regulatory frameworks: bodies (COREN, SON, NESREA) enforce compliance. Without these, substandard work proliferates and public safety suffers." },
+      { type:"mcq", text:"Nigeria's local content policy in engineering primarily aims to:", opts:["Restrict foreign engineers from Nigeria","Ensure Nigerians and Nigerian companies are given preference in engineering contracts","Ban technology imports","Reduce engineering education costs"], ans:1, explain:"The Nigerian Local Content Act (2010) requires that Nigerian companies and professionals be prioritised in oil, gas, and engineering contracts — building local capacity." },
+      { type:"theory", text:"Describe Nigeria's infrastructure deficit and the role of engineers in addressing it.", explain:"Nigeria's deficit: inadequate road networks, erratic power supply, limited clean water access, poor waste management. Engineers' role: design and deliver power plants (electrical), roads and bridges (civil), water treatment systems (chemical/environmental), digital infrastructure (computer). Without engineers, no infrastructure solution is possible." },
+      { type:"mcq", text:"Which infrastructure system is most critical for Nigeria's industrial development?", opts:["Digital infrastructure only","Energy/power infrastructure","Water alone","Transportation alone"], ans:1, explain:"While all are important, energy/power infrastructure is Nigeria's most critical bottleneck — most industrial activity requires reliable electricity." },
+      { type:"theory", text:"Explain the engineering business environment, covering enterprise and regulatory considerations.", explain:"Engineers operate in businesses (firms, government agencies, NGOs). They must understand: contracts, project management, regulatory compliance (COREN, SON), environmental permits (NESREA), and business sustainability. Engineering without business awareness leads to technically good but financially/legally unviable projects." },
+      { type:"mcq", text:"Which of the following best represents 'architectural innovation'?", opts:["Building a taller skyscraper","Combining GPS, maps, and ride-sharing apps to create Uber","Making a slightly faster CPU","Disrupting the taxi industry"], ans:1, explain:"Uber = architectural innovation — combined existing GPS, maps, payment, and mobile tech in a new configuration to create a new market." },
+      { type:"theory", text:"Why is international cooperation important for engineering in developing nations like Nigeria?", explain:"Developing nations can access: (1) Technology they cannot yet produce locally. (2) Training and expertise from advanced nations. (3) Funding through international partnerships. (4) Standards and best practices. However, this must be balanced with local capacity building to avoid permanent dependency." },
+    ],
+    mistakes: [
+      "Saying 'disruptive = bad' — disruption in engineering innovation context is POSITIVE (it creates better solutions).",
+      "Confusing technology transfer with technology theft — transfer is a legal, deliberate process.",
+      "Not knowing the three types of innovation: incremental, disruptive, architectural.",
+      "Vague answers on 'challenges of technology transfer' — give specific ones (cost, capacity, brain drain).",
+      "Forgetting the Local Content Act when discussing engineering policy in Nigeria.",
+    ],
+    tricks: [
+      "MCQ may describe a scenario and ask which TYPE of innovation it is — know the definitions precisely.",
+      "'Architectural innovation' sounds like it's about buildings — it is NOT; it's about reconfiguring existing technologies.",
+      "Essay: 'International cooperation' questions — include both benefits AND risks (dependency, intellectual property loss).",
+      "'Policy and infrastructure' questions often want you to name specific Nigerian agencies (COREN, SON, NESREA) — generic answers score low.",
+      "Trick: 'Technology transfer solves all innovation problems' is FALSE — capacity to absorb and adapt is also needed.",
+    ],
+    mnemonic: { text:"IDA for Innovation: Incremental (improve), Disruptive (destroy old markets), Architectural (reconfigure)", explain:"IDA — the three innovation types. Incremental improves what exists. Disruptive destroys old markets. Architectural reconfigures components." }
+  },
+
+  {
+    id: 9,
+    title: "Engineering and National Development",
+    short: "National Development",
+    priority: "high",
+    priorityLabel: "🟡 IMPORTANT",
+    tag: "ESUT & FUAHSE Favourite",
+    questions: [
+      { type:"mcq", text:"Which of the following BEST describes an engineer's role in national development?", opts:["Designing logos for government agencies","Building and maintaining infrastructure that drives economic growth","Writing laws and policies","Teaching in primary schools"], ans:1, explain:"Engineers drive national development by building infrastructure (roads, power, water, hospitals) that enables economic activity." },
+      { type:"mcq", text:"Engineering contributions to Nigeria's GDP include:", opts:["Artistic performances","Construction of roads, dams, power plants, and industrial facilities","Management of elections","Legal services"], ans:1, explain:"Engineering outputs — construction, manufacturing, energy, ICT infrastructure — directly contribute to GDP through economic output and productivity." },
+      { type:"theory", text:"'The engineer is a nation builder.' Discuss this statement with Nigerian examples.", explain:"Engineers literally build the nation: Lekki bridge (civil), Kainji Dam (electrical/civil — provides hydropower), NNPC refineries (chemical/petroleum), NITEL/MTN towers (telecoms engineering). No modern economy functions without engineering infrastructure." },
+      { type:"mcq", text:"Nigeria's infrastructure deficit refers to:", opts:["Too much infrastructure that is unused","The gap between existing infrastructure and what is needed for development","High quality of Nigerian roads","Excess electricity supply"], ans:1, explain:"Infrastructure deficit = the gap between current infrastructure (roads, power, water) and what is needed for economic development and quality of life." },
+      { type:"theory", text:"State FIVE ways engineers contribute to national development in Nigeria.", explain:"(1) Designing roads and bridges (movement of goods/people). (2) Building power plants (electricity for industry). (3) Providing water infrastructure (clean water for health). (4) Designing hospitals and medical equipment (healthcare). (5) Developing digital/telecoms systems (communication and commerce)." },
+      { type:"mcq", text:"The Nigerian Local Content Act (2010) affects engineering by:", opts:["Banning all foreign engineers","Requiring preference for Nigerian professionals and companies in engineering contracts","Reducing engineering salaries","Eliminating COREN registration requirements"], ans:1, explain:"The Local Content Act mandates that Nigerian firms and professionals be prioritised, building local engineering capacity and keeping engineering revenue within the country." },
+      { type:"theory", text:"How do SDGs serve as a framework for engineering-led national development?", explain:"SDGs give engineers a structured development agenda: SDG 6 (water infrastructure), SDG 7 (power), SDG 9 (roads, factories, innovation), SDG 11 (sustainable cities). By aligning engineering projects with SDGs, Nigeria can access international funding and measure development progress systematically." },
+      { type:"mcq", text:"Which historical engineering achievement is most directly linked to Nigeria's power generation?", opts:["Lagos–Ibadan expressway construction","Kainji Dam construction in the 1960s","Lekki toll gate","NNPC headquarters building"], ans:1, explain:"Kainji Dam (built 1968) was Nigeria's first major hydroelectric dam, a landmark civil and electrical engineering achievement for national power supply." },
+      { type:"theory", text:"What government policies affect engineering practice in Nigeria?", explain:"(1) Local Content Policy — preference for Nigerians. (2) Building codes — structural safety standards. (3) Environmental regulations (NESREA) — engineers must minimise environmental harm. (4) Public procurement policies — how government contracts engineers for projects. (5) COREN Act — legal framework for engineering registration." },
+      { type:"mcq", text:"Nigeria's infrastructure challenges create opportunities for engineers because:", opts:["Challenges mean no work is available","Every deficit is an engineering problem requiring an engineering solution","Infrastructure is only government's responsibility","Engineers should work abroad instead"], ans:1, explain:"Every infrastructure deficit = a job opportunity for engineers. The gap between what Nigeria has and what it needs IS the engineering agenda." },
+      { type:"theory", text:"Discuss how the knowledge institution (university) contributes to national development through engineering education.", explain:"Universities produce the engineers who build the nation. Research generates solutions to Nigerian problems. FUAHSE specifically trains health engineers addressing healthcare infrastructure needs. Institutions also advise government on policy and attract research funding — multiplying national development impact." },
+      { type:"mcq", text:"Which engineering discipline is MOST directly involved in addressing Nigeria's power crisis?", opts:["Civil engineering","Electrical engineering","Agricultural engineering","Biomedical engineering"], ans:1, explain:"Nigeria's power crisis requires electrical engineers — designing power plants, distribution networks, transformers, and renewable energy systems." },
+      { type:"theory", text:"Analyse the relationship between engineering activity and economic growth.", explain:"Engineering → infrastructure → productivity → economic growth. Roads reduce logistics costs → cheaper goods. Power → factories can run → more goods produced → more revenue. Water → healthier workforce → more productive labour. This chain makes engineering the foundational input to economic development." },
+      { type:"mcq", text:"The 'engineer as nation builder' concept emphasises that engineers:", opts:["Work only in private companies","Have a duty to society beyond their immediate employer or contract","Focus only on technical design","Are not involved in policy discussions"], ans:1, explain:"The nation-builder concept means engineers owe a duty to the public and to the country's development — not just to clients or employers." },
+      { type:"theory", text:"Name two contemporary Nigerian engineers or engineering projects that demonstrate engineering's role in national development.", explain:"(1) Julius Berger Nigeria — civil engineering company responsible for major road and infrastructure projects. (2) Dangote Refinery — the world's largest single-train refinery, led by Nigerian investment and engineering. These show engineering directly creating wealth and reducing import dependency." },
+    ],
+    mistakes: [
+      "Generic essays that say 'engineers help Nigeria' without specific examples or project names.",
+      "Not knowing the Kainji Dam as a landmark Nigerian engineering achievement.",
+      "Forgetting the Local Content Act as a specific policy affecting engineering.",
+      "Saying engineers 'support' development — they DRIVE and BUILD it.",
+      "Not linking national development to SDGs in essays — examiners want this connection.",
+    ],
+    tricks: [
+      "ESUT specifically frames questions around 'Nigeria's GDP' — always link engineering outputs to economic value.",
+      "Essay may ask for 'historical' examples — Kainji Dam, Niger Bridge, early NEPA infrastructure.",
+      "'Contemporary' examples — Dangote Refinery, Lekki Deep Sea Port, Lagos Blue Line Rail.",
+      "Trick MCQ: 'Infrastructure deficit means engineers have no work' — FALSE. It means MORE work.",
+      "'Engineer as nation builder' essays: structure as Problem (deficit) → Engineering Solution → Development Impact.",
+    ],
+    mnemonic: { text:"POWER = Purpose Of What Engineers do for the Republic", explain:"Engineers provide Power (electricity), Order (infrastructure), Water, Education facilities, and Roads — the building blocks of national development." }
+  },
+
+  {
+    id: 10,
+    title: "Safety and Risk Analysis in Engineering Practice",
+    short: "Safety & Risk",
+    priority: "hot",
+    priorityLabel: "🔴 CORE",
+    tag: "FUAHSE Priority",
+    questions: [
+      { type:"mcq", text:"A hazard is BEST defined as:", opts:["The probability that harm will occur","A source or situation with potential to cause harm","A safety regulation","The failure of a component"], ans:1, explain:"Hazard = a source or condition with POTENTIAL to cause harm. Risk = the probability and severity of harm actually occurring from that hazard." },
+      { type:"mcq", text:"Risk in engineering is defined as:", opts:["Any source of danger","The combination of probability and severity of harm from a hazard","A safety regulation","Equipment malfunction"], ans:1, explain:"Risk = Probability of occurrence × Severity of consequence. A hazard with high probability and high severity = high risk." },
+      { type:"mcq", text:"HAZOP stands for:", opts:["Hazard Analysis and Operational Procedure","Hazard and Operability Study","Hazardous Operations Protocol","Hazard Assessment and Optimisation Process"], ans:1, explain:"HAZOP = Hazard and Operability Study. A structured technique for identifying hazards and operability problems in complex industrial systems." },
+      { type:"mcq", text:"FMEA stands for:", opts:["Failure Mode and Effects Analysis","Functional Management and Engineering Assessment","Fault Mitigation and Error Analysis","Failure Measurement and Evaluation Act"], ans:0, explain:"FMEA = Failure Mode and Effects Analysis. It systematically identifies possible failure modes and analyses their effects on the system." },
+      { type:"mcq", text:"Which Nigerian body is responsible for environmental safety standards enforcement?", opts:["COREN","NSE","NESREA","SON"], ans:2, explain:"NESREA = National Environmental Standards and Regulations Enforcement Agency. It enforces environmental safety and standards in Nigeria." },
+      { type:"theory", text:"Define hazard, risk, safety, reliability, and failure. Give engineering examples of each.", explain:"Hazard: exposed electrical wire. Risk: probability × consequence that someone gets electrocuted. Safety: absence of unacceptable risk (proper insulation). Reliability: probability system works when needed (generator starts 99/100 times). Failure: system stops functioning (generator that won't start)." },
+      { type:"theory", text:"Explain HAZOP as a risk identification method. How is it applied in an engineering setting?", explain:"HAZOP systematically examines each part of a process using guide words (MORE, LESS, NO, REVERSE) to identify deviations from design intent and their consequences. Applied in petrochemical plants, water treatment, hospitals. Example: applying 'NO FLOW' to a pipeline → identifies blockage hazard → engineer designs pressure relief valve." },
+      { type:"mcq", text:"SON (Standards Organisation of Nigeria) is responsible for:", opts:["Training engineers","Setting and enforcing product and process standards in Nigeria","Prosecuting unethical engineers","Building roads"], ans:1, explain:"SON = Standards Organisation of Nigeria. It develops and enforces standards for products, materials, and processes — ensuring quality and safety." },
+      { type:"theory", text:"Differentiate between a hazard and a risk with two examples from a hospital (FUAHSE context).", explain:"Hazard: a faulty ventilator in ICU (potential for harm). Risk: probability that a patient on the ventilator will be harmed if it fails during use. Example 2 — Hazard: X-ray radiation. Risk: probability and dose of radiation exposure causing harm to patient/staff." },
+      { type:"mcq", text:"Fault tree analysis (FTA) is a method that:", opts:["Lists all engineering materials","Works backward from an undesired event to identify all possible causes","Measures product quality","Trains engineers in safety procedures"], ans:1, explain:"FTA starts with a failure event (e.g., hospital power failure) and works backward to map all possible causes using logic gates — a top-down risk analysis tool." },
+      { type:"theory", text:"Describe FOUR risk mitigation strategies available to engineers.", explain:"(1) Elimination — remove the hazard entirely. (2) Substitution — replace with a less dangerous alternative. (3) Engineering controls — physical barriers, guards, safety systems. (4) Administrative controls — procedures, training, schedules. (5) PPE — personal protective equipment as last resort." },
+      { type:"mcq", text:"In engineering risk analysis, 'reliability' means:", opts:["The system is expensive","The probability that a system performs its intended function under specified conditions for a specified time","The system never breaks","The system is regulated by COREN"], ans:1, explain:"Reliability = probability of system performing correctly under specified conditions for a specified period. High reliability = low failure probability." },
+      { type:"mcq", text:"DPR/NUPRC regulates safety in which Nigerian industry?", opts:["Construction","Food processing","Upstream petroleum (oil and gas)","Education"], ans:2, explain:"NUPRC (formerly DPR) = Nigerian Upstream Petroleum Regulatory Commission. It regulates safety and operations in Nigeria's upstream oil and gas sector." },
+      { type:"theory", text:"What are the professional and legal liabilities of engineers when safety failures occur?", explain:"Professional: COREN can revoke registration. Legal: criminal charges for negligence if death/injury occurs; civil lawsuits for financial damages. Insurance: engineers must carry professional indemnity insurance. The engineer who signed the drawings bears primary professional liability." },
+      { type:"mcq", text:"Which of the following BEST represents an engineering safety failure?", opts:["A road built on time","A building that collapses due to inadequate structural design","A dam that generates electricity","A hospital built within budget"], ans:1, explain:"A building collapse due to inadequate structural design is a classic engineering safety failure — often linked to ethical breaches and substandard materials." },
+    ],
+    mistakes: [
+      "Saying hazard and risk are synonyms — hazard is the SOURCE, risk is the PROBABILITY × CONSEQUENCE.",
+      "Not knowing what HAZOP and FMEA stand for — these are direct MCQ targets.",
+      "Confusing SON (Standards Organisation) and NESREA (Environmental Agency) — both test on different functions.",
+      "Describing risk mitigation as just 'using PPE' — there are 5 levels; PPE is the LAST resort.",
+      "FUAHSE students: not applying safety concepts to hospital/biomedical contexts when given the opportunity.",
+    ],
+    tricks: [
+      "HAZOP uses 'guide words' — lecturers sometimes ask about this; the key ones are: MORE, LESS, NO, REVERSE, OTHER THAN.",
+      "Trick: 'Safety means zero risk' — FALSE. Safety = ABSENCE OF UNACCEPTABLE risk (some risk is always present).",
+      "FTA works BACKWARD (top-down from failure); FMEA works FORWARD (bottom-up from component failure). Lecturers test this direction difference.",
+      "NUPRC replaced DPR in 2021 — some papers may still say DPR; accept both.",
+      "Scenario questions: always identify hazard FIRST, then risk level, then mitigation — three steps.",
+    ],
+    mnemonic: { text:"HRSRF: Hazards Risk Safety Reliability Failure — 'Hot Rice Served Rarely Fails'", explain:"Hazard (source of harm), Risk (probability × severity), Safety (acceptable risk level), Reliability (probability of correct function), Failure (system stops working)." }
+  },
+
+  {
+    id: 11,
+    title: "Engineering Competency Skills",
+    short: "Competency Skills",
+    priority: "high",
+    priorityLabel: "🟡 IMPORTANT",
+    tag: "Short Notes",
+    questions: [
+      { type:"mcq", text:"CPD in engineering stands for:", opts:["Central Professional Duty","Continuous Professional Development","Certified Professional Degree","Corporate Practice Development"], ans:1, explain:"CPD = Continuous Professional Development — the ongoing process by which engineers maintain and update their skills and knowledge throughout their career." },
+      { type:"mcq", text:"Which of the following is classified as a 'soft skill' in engineering?", opts:["Structural analysis","Circuit design","Communication and teamwork","CAD modelling"], ans:2, explain:"Soft skills include communication, teamwork, leadership, and emotional intelligence — non-technical interpersonal and professional competencies." },
+      { type:"mcq", text:"IoT stands for:", opts:["Institute of Technology","Internet of Things","International Order of Technologists","Integrated Operations Technology"], ans:1, explain:"IoT = Internet of Things — the network of physical devices embedded with sensors and software that connect and exchange data over the internet." },
+      { type:"mcq", text:"Which of the following is a digital competency required of modern engineers?", opts:["Calligraphy","Data literacy and computing","Physical fitness","Public speaking only"], ans:1, explain:"Modern engineers need digital skills: computing, data analysis, CAD, coding, and understanding emerging tech like IoT and AI." },
+      { type:"theory", text:"Differentiate between technical skills and soft skills in engineering. Give TWO examples of each.", explain:"Technical skills: structural analysis, circuit design, chemical process calculations, CAD drawing. Soft skills: written/oral communication, teamwork, leadership, time management. Both are required — technical skills get the job done; soft skills determine how well you work with others and communicate results." },
+      { type:"mcq", text:"Lifelong learning is important for engineers because:", opts:["Engineering never changes","Technology and engineering knowledge evolve rapidly — staying current is a professional obligation","Employers always train engineers fully","Engineering degrees cover everything needed"], ans:1, explain:"Engineering is a rapidly evolving field. New materials, standards, technologies, and methods emerge constantly. CPD keeps engineers current and competent." },
+      { type:"theory", text:"Why are digital skills (computing, data literacy, IoT, AI) increasingly essential for engineers?", explain:"Modern engineering systems are digitally integrated. Engineers use CAD for design, simulation software for testing, data analytics for optimisation, and IoT for smart infrastructure monitoring. An engineer who cannot navigate digital tools is increasingly unemployable in the modern industry." },
+      { type:"mcq", text:"Emotional intelligence in engineering refers to:", opts:["Ability to design emotional circuits","Capacity to understand and manage one's emotions and relate to others effectively","Using AI to solve emotional problems","Emotional design of products"], ans:1, explain:"Emotional intelligence (EQ) = recognising and managing your own emotions and understanding others' emotions. Critical for leadership, team conflict resolution, and client relations." },
+      { type:"theory", text:"What is CPD and why should a freshly graduated Nigerian engineer engage in it?", explain:"CPD = structured programmes of learning, training, and experience after graduation. A new Nigerian engineer should engage because: (1) University covers fundamentals — industry moves faster. (2) COREN expects CPD for licence renewal. (3) Leadership roles require broader skills. (4) Global engineering standards evolve." },
+      { type:"mcq", text:"CAD in engineering computing refers to:", opts:["Computer-Aided Design","Computer and Digital","Central Application Database","Complex Analytic Drawing"], ans:0, explain:"CAD = Computer-Aided Design — software (like AutoCAD, SolidWorks) that allows engineers to create precise 2D/3D design models and drawings." },
+      { type:"theory", text:"Discuss the role of leadership as an engineering competency.", explain:"Engineering leaders manage project teams, make critical decisions under uncertainty, advocate for public safety with clients, and inspire innovation. Without leadership skills, a technically brilliant engineer may fail to deliver projects on time, within budget, or with team cohesion. Leadership is the multiplier of technical skill." },
+      { type:"mcq", text:"Which of the following is a core technical skill for civil engineers?", opts:["Circuit design","Structural analysis and geotechnical assessment","Pharmaceutical formulation","Crop yield modelling"], ans:1, explain:"Structural analysis and geotechnical assessment are core technical skills for civil engineers — understanding loads, soil behaviour, and structural integrity." },
+      { type:"theory", text:"How do soft skills complement technical skills in engineering practice?", explain:"Technical skills enable engineers to design correct solutions. Soft skills enable them to: communicate designs to non-engineers (clients, government), work in teams (multi-disciplinary projects), lead projects, and manage conflicts. A technically perfect design is useless if the engineer cannot explain, defend, or collaborate to implement it." },
+      { type:"mcq", text:"Which of these BEST describes 'data literacy' as an engineering skill?", opts:["Ability to read novels","Ability to collect, interpret, and use data to support engineering decisions","Knowing many languages","Managing financial accounts"], ans:1, explain:"Data literacy = collecting relevant data, interpreting it correctly, and using it to inform engineering decisions. Critical in the age of sensors, IoT, and AI-driven engineering systems." },
+      { type:"theory", text:"Why is AI literacy becoming an important engineering competency?", explain:"AI is being integrated into engineering — from predictive maintenance (knowing when machines will fail) to structural health monitoring to design optimisation. Engineers who understand AI can leverage it for better, faster designs. Those who don't will find their roles automated or diminished." },
+    ],
+    mistakes: [
+      "Defining CPD as 'continuing education' only — it includes workshops, practice experience, and self-study, not just formal courses.",
+      "Not listing examples of both technical AND soft skills when asked — always provide BOTH categories.",
+      "Forgetting that digital skills (IoT, AI, data literacy) are now engineering competencies — not optional extras.",
+      "Saying 'leadership is not an engineering skill' — it absolutely is, especially for project management.",
+      "Confusing CAD with CGI — CAD is engineering design software, not animation.",
+    ],
+    tricks: [
+      "MCQ: 'Which is a soft skill?' — eliminate all technical/tool-based options; what remains is the soft skill.",
+      "CPD questions: always mention that COREN expects CPD for professional standing — this shows depth.",
+      "IoT question in MCQ — may describe smart sensors and ask what concept this represents. Answer: IoT.",
+      "Essay may ask 'skills for the 21st century engineer' — include digital literacy, AI basics, and interdisciplinary thinking.",
+      "'Emotional intelligence' sounds non-engineering — remember it is specifically listed in the competency framework.",
+    ],
+    mnemonic: { text:"TSD for Skills: Technical (what you know), Soft (how you relate), Digital (how you work)", explain:"Three competency domains: Technical skills, Soft skills, Digital skills. TSD = The Skills Delta — what separates a 100L student from a professional engineer." }
+  },
+
+  {
+    id: 12,
+    title: "Engineering Drawing and Technical Communication",
+    short: "Drawing & Comm.",
+    priority: "med",
+    priorityLabel: "⬜ SUPPORT",
+    tag: "Support Topic",
+    questions: [
+      { type:"mcq", text:"The primary purpose of engineering drawing is:", opts:["Artistic expression","Precise communication of design information between engineers","Decoration of engineering offices","Historical record keeping"], ans:1, explain:"Engineering drawings communicate PRECISE information — dimensions, materials, tolerances — that enables construction/manufacturing exactly as designed." },
+      { type:"mcq", text:"Orthographic projection shows an object from:", opts:["One angle in 3D","Multiple 2D views (front, side, top)","A bird's eye view only","An isometric angle"], ans:1, explain:"Orthographic projection presents an object in multiple 2D views (front view, side view, top/plan view) simultaneously — the standard for engineering drawings." },
+      { type:"mcq", text:"An isometric drawing shows:", opts:["Only the front view","The object in 3D with all three axes at equal angles (30°)","A cross-section","A schematic only"], ans:1, explain:"Isometric drawing is a 3D representation where all three axes are drawn at 120° to each other (axes appear at 30° to the horizontal), giving a 3D appearance." },
+      { type:"mcq", text:"A schematic diagram in engineering is used to:", opts:["Show exact physical dimensions","Represent a system using standardised symbols (e.g., electrical circuit diagrams)","Draw the façade of a building","Show geographic location"], ans:1, explain:"Schematics use standardised symbols to represent systems — electrical circuits, hydraulic systems, piping and instrumentation diagrams (P&IDs)." },
+      { type:"theory", text:"Explain THREE types of engineering drawings and state when each is used.", explain:"(1) Orthographic: detail manufacturing/construction — shows exact dimensions in multiple 2D views. (2) Isometric: 3D visualisation for client presentations or assembly guides. (3) Schematic: systems like electrical circuits or piping — focuses on function, not physical layout." },
+      { type:"mcq", text:"Technical report writing in engineering requires:", opts:["Informal, creative language","Precise, clear, and structured language with defined sections","Poetry and imagery","Lengthy narratives without headings"], ans:1, explain:"Technical reports require precision, clarity, and structured format: title, abstract, introduction, methodology, results, discussion, conclusion, references." },
+      { type:"theory", text:"What is the structure of a standard engineering technical report?", explain:"Title page → Abstract/Executive Summary → Introduction → Background/Literature → Methodology → Results → Discussion → Conclusion → Recommendations → References → Appendices. Each section has a defined purpose — clarity and reproducibility are paramount." },
+      { type:"mcq", text:"Reading and interpreting engineering blueprints requires knowledge of:", opts:["Artistic appreciation","Drawing conventions, symbols, and scales used in technical drawings","Geography","Legal terminology"], ans:1, explain:"Blueprints use specific symbols, line types, scales, and conventions. An engineer must understand these to correctly interpret a design." },
+      { type:"theory", text:"Why is technical communication an ethical issue in engineering?", explain:"Poor communication of technical information can result in: misbuilt structures (wrong dimensions), safety failures (misunderstood warnings), or unethical behaviour (falsifying technical reports). Engineering literacy — the ability to accurately read and produce technical documents — is part of the COREN Code of Ethics." },
+      { type:"mcq", text:"Oral presentation skills are important for engineers because:", opts:["Engineers must entertain clients","Engineers frequently present designs, findings, and recommendations to clients, stakeholders, and the public","Engineers are required to teach in schools","Presentations are required by COREN"], ans:1, explain:"Engineers present designs to clients, safety findings to regulators, and project updates to government. Effective oral communication directly impacts project approval and public safety." },
+      { type:"theory", text:"Explain the concept of engineering literacy as it relates to technical communication.", explain:"Engineering literacy = ability to read, interpret, and produce technical documents accurately. This includes: reading engineering drawings, writing specifications, interpreting test reports, and producing accurate records. It is foundational to professional engineering practice and listed as a component of the COREN ethics framework." },
+      { type:"mcq", text:"Documentation in engineering serves to:", opts:["Satisfy bureaucratic requirements only","Create a record of design decisions, changes, and findings for accountability and reference","Inflate project costs","Replace verbal communication entirely"], ans:1, explain:"Documentation creates accountability — records show what was designed, approved, changed, and why. Critical for legal, safety, and quality purposes." },
+      { type:"theory", text:"How does technical drawing contribute to construction accuracy in Nigeria?", explain:"In Nigeria, poor or absent technical drawings have contributed to building collapses — construction workers build from memory or contractor guesses. Proper engineering drawings specify: dimensions, materials, load-bearing elements, and connections. Following drawings reduces error, saves cost, and protects lives." },
+      { type:"mcq", text:"Which is the CORRECT line used to show hidden features in an orthographic drawing?", opts:["Continuous thick line","Dashed/broken thin line","Centre line (dash-dot)","Chain line"], ans:1, explain:"Hidden detail lines in orthographic projection are shown as thin dashed lines — indicating features not visible in that particular view." },
+      { type:"theory", text:"State FOUR qualities of good technical report writing.", explain:"(1) Clarity — no ambiguity; reader understands exactly what is meant. (2) Precision — exact measurements, terms, and data. (3) Structured — logical flow with clear sections. (4) Objectivity — facts, not opinions. Also: conciseness, appropriate language for audience." },
+    ],
+    mistakes: [
+      "Confusing orthographic (2D multi-view) and isometric (3D) drawings.",
+      "Thinking engineering drawing is only for Civil Engineers — all engineering disciplines use technical drawings.",
+      "Writing a 'technical report' as a flowing essay with no structure — reports have defined sections.",
+      "Not knowing that hidden lines are shown as dashed lines in orthographic drawing.",
+      "Treating technical communication as unimportant — it is part of the COREN ethics framework.",
+    ],
+    tricks: [
+      "This topic may NOT be directly examined at FUAHSE — but definitions and communication questions can appear.",
+      "MCQ may describe a drawing type and ask you to identify it — orthographic vs isometric vs schematic.",
+      "'Engineering literacy' is NOT about reading novels — it specifically means technical documents.",
+      "Technical report structure questions: remember Abstract comes BEFORE introduction.",
+      "Trick: 'Schematics show physical dimensions' — FALSE. Schematics show FUNCTIONAL relationships using symbols.",
+    ],
+    mnemonic: { text:"OIS: Orthographic (2D views), Isometric (3D), Schematic (symbols/systems)", explain:"The three main drawing types: OIS. Orthographic = Many 2D views. Isometric = One 3D view. Schematic = Symbols showing how a system works." }
+  }
+];
+
+// ── MOCK TEST QUESTIONS (30 across all topics) ──────────────────────
+const MOCK_QS = [
+  { topic:"T1", text:"Science is primarily concerned with:", opts:["Applying knowledge","Discovering natural laws","Producing technology","Regulating engineers"], ans:1 },
+  { topic:"T2", text:"In the S→E→T chain, engineering produces:", opts:["Scientific laws","Knowledge of nature","Technology as output","Financial profit"], ans:2 },
+  { topic:"T3", text:"Biomedical engineering applies engineering principles to:", opts:["Architecture","Medicine and healthcare","Agricultural production","Aerospace systems"], ans:1 },
+  { topic:"T4", text:"An HND holder in the engineering family is classified as:", opts:["Engineer","Technologist","Technician","Craftsman"], ans:1 },
+  { topic:"T5", text:"COREN has the power to:", opts:["Train engineers","Set university curricula","Prosecute engineers for professional misconduct","Build infrastructure"], ans:2 },
+  { topic:"T6", text:"The paramount canon of engineering ethics is:", opts:["Employer loyalty","Financial profit","Public safety, health, and welfare","Technical excellence"], ans:2 },
+  { topic:"T7", text:"How many SDGs are there?", opts:["10","15","17","20"], ans:2 },
+  { topic:"T8", text:"Disruptive innovation:", opts:["Gradually improves existing products","Fundamentally changes an industry or market","Transfers technology between countries","Maintains the status quo"], ans:1 },
+  { topic:"T9", text:"Nigeria's infrastructure deficit means:", opts:["Nigeria has too much infrastructure","There is a gap between existing and needed infrastructure","Infrastructure quality is perfect","Engineers have no work to do"], ans:1 },
+  { topic:"T10", text:"HAZOP stands for:", opts:["Hazard Analysis Operations Procedure","Hazard and Operability Study","Hazardous Operations Protocol","High-Alert Zone Operations Plan"], ans:1 },
+  { topic:"T11", text:"CPD stands for:", opts:["Central Professional Duty","Continuous Professional Development","Certified Professional Degree","Corporate Practice Directive"], ans:1 },
+  { topic:"T12", text:"Orthographic projection shows an object from:", opts:["One 3D angle","Multiple 2D views","Isometric perspective","Schematic symbols only"], ans:1 },
+  { topic:"T1", text:"John Smeaton is known as:", opts:["The father of electrical engineering","The first self-proclaimed civil engineer","The inventor of the steam engine","Nigeria's first engineer"], ans:1 },
+  { topic:"T2", text:"Technology can best be described as:", opts:["Pure knowledge of natural laws","The discovery process of science","Tools and processes resulting from engineering application","The regulation of engineering"], ans:2 },
+  { topic:"T3", text:"Mechatronics combines which disciplines?", opts:["Civil and Chemical","Mechanical, Electronics, and Computer","Agricultural and Electrical","Biomedical and Aerospace"], ans:1 },
+  { topic:"T4", text:"Primary responsibility for design and supervision belongs to:", opts:["Craftsman","Technician","Technologist","Engineer"], ans:3 },
+  { topic:"T5", text:"NSE stands for:", opts:["National Safety Establishment","Nigerian Society of Engineers","National Standards Enforcement","Nigerian Science Education"], ans:1 },
+  { topic:"T6", text:"An engineer asked to sign drawings they did not prepare should:", opts:["Sign to keep their job","Refuse — this violates the honesty canon","Sign and report later","Ask for extra pay first"], ans:1 },
+  { topic:"T7", text:"SDG 9 focuses on:", opts:["Clean water","Affordable energy","Industry, innovation, and infrastructure","Climate action"], ans:2 },
+  { topic:"T8", text:"Technology transfer is:", opts:["Theft of intellectual property","Legal sharing/adoption of technology from one entity to another","Building technology from scratch","Selling engineers abroad"], ans:1 },
+  { topic:"T9", text:"The Nigerian Local Content Act (2010) requires:", opts:["All engineers to be foreigners","Nigerian professionals and firms be given preference in contracts","Banning of engineering imports","Eliminating COREN registration"], ans:1 },
+  { topic:"T10", text:"Risk in engineering is:", opts:["Any source of danger","Combination of probability and severity of harm from a hazard","A safety regulation","Equipment malfunction"], ans:1 },
+  { topic:"T11", text:"Which of the following is a soft skill?", opts:["Structural analysis","Circuit design","Communication and teamwork","CAD modelling"], ans:2 },
+  { topic:"T12", text:"The primary purpose of engineering drawing is:", opts:["Artistic expression","Precise communication of design information","Decorating offices","Historical record only"], ans:1 },
+  { topic:"T5", text:"ASME is the professional body for:", opts:["Chemical engineers","Civil engineers","Mechanical engineers","Electrical engineers"], ans:2 },
+  { topic:"T6", text:"Competence as an ethical canon means:", opts:["Working faster than colleagues","Only practising within your area of expertise","Having expensive equipment","Earning the most money"], ans:1 },
+  { topic:"T7", text:"SDG 7 addresses:", opts:["Clean water","Affordable and clean energy","Industry and infrastructure","Climate action"], ans:1 },
+  { topic:"T4", text:"An OND holder is classified as:", opts:["Engineer","Technologist","Technician","Craftsman"], ans:2 },
+  { topic:"T3", text:"Which discipline focuses on roads, bridges, and buildings?", opts:["Mechanical","Electrical","Civil","Chemical"], ans:2 },
+  { topic:"T10", text:"FMEA stands for:", opts:["Failure Mode and Effects Analysis","Functional Management and Engineering Assessment","Fault Mitigation and Error Analysis","Failure Measurement Evaluation Act"], ans:0 },
+];
+
+// ═══════════════════════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════════════════════
+let mockAnswered = 0, mockCorrect = 0;
+const mockState = new Array(MOCK_QS.length).fill(null);
+
+// ═══════════════════════════════════════════════════════════════
+// TAB LOGIC
+// ═══════════════════════════════════════════════════════════════
+function showTab(idx) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('panel-' + idx).classList.add('active');
+  document.querySelectorAll('.tab-btn')[idx].classList.add('active');
+}
+
+// ═══════════════════════════════════════════════════════════════
+// RENDER OVERVIEW
+// ═══════════════════════════════════════════════════════════════
+function renderOverview() {
+  const container = document.getElementById('overview-items');
+  const priorityMap = { hot: 'badge-hot', high: 'badge-high', med: 'badge-med' };
+  const priorityText = { hot: '🔴 VERY HIGH', high: '🟡 HIGH', med: '🟠 MEDIUM' };
+  TOPICS.forEach((t, i) => {
+    const div = document.createElement('div');
+    div.className = 'card';
+    div.style.cursor = 'pointer';
+    div.onclick = () => showTab(i + 1);
+    div.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
+        <div style="flex:1;">
+          <span class="badge ${priorityMap[t.priority]}">${priorityText[t.priority]}</span>
+          <div style="font-size:13px;font-weight:600;color:#fff;margin-bottom:4px;">Topic ${t.id}: ${t.short}</div>
+          <div style="font-size:12px;color:var(--muted);">${t.title}</div>
+          <div style="margin-top:8px;"><span class="tag">${t.tag}</span></div>
+        </div>
+        <div style="text-align:right;flex-shrink:0;">
+          <div style="font-family:'DM Mono',monospace;font-size:11px;color:var(--gold);">${t.questions.length} Qs</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:2px;">→ Open</div>
+        </div>
+      </div>`;
+    container.appendChild(div);
+  });
+}
+
+// ═══════════════════════════════════════════════════════════════
+// RENDER TOPIC PANELS
+// ═══════════════════════════════════════════════════════════════
+function renderTopics() {
+  const container = document.getElementById('topic-panels');
+  TOPICS.forEach((topic, ti) => {
+    const panel = document.createElement('div');
+    panel.className = 'panel';
+    panel.id = 'panel-' + (ti + 1);
+
+    let html = `
+      <div class="section-label">Topic ${topic.id} · ${topic.priorityLabel}</div>
+      <div class="section-title">${topic.title}</div>
+      <div class="section-desc">15 high-yield questions · Common mistakes · Lecturer tricks · Mnemonic</div>
+    `;
+
+    // ── HIGH YIELD QUESTIONS ──
+    html += `<div class="topic-divider"><div class="topic-divider-line"></div><div class="topic-divider-label">◆ HIGH YIELD QUESTIONS</div><div class="topic-divider-line"></div></div>`;
+
+    topic.questions.forEach((q, qi) => {
+      const qid = `q_${ti}_${qi}`;
+      if (q.type === 'mcq') {
+        const optLetters = ['A', 'B', 'C', 'D'];
+        let optsHtml = q.opts.map((opt, oi) =>
+          `<button class="opt-btn" id="${qid}_opt${oi}" onclick="selectOpt('${qid}',${oi},${q.ans},${ti},${qi})" data-idx="${oi}">
+            <span class="opt-letter">${optLetters[oi]}.</span><span>${opt}</span>
+          </button>`
+        ).join('');
+        html += `<div class="card" id="${qid}_card">
+          <div class="q-num">Q${qi + 1} · MCQ · Topic ${topic.id}</div>
+          <div class="q-text">${q.text}</div>
+          <div class="mcq-options">${optsHtml}</div>
+          <div class="feedback" id="${qid}_fb"></div>
+          <div class="answer-box" id="${qid}_ans"><div class="answer-label">◆ Explanation</div>${q.explain}</div>
+        </div>`;
+      } else {
+        html += `<div class="card">
+          <div class="q-num">Q${qi + 1} · THEORY · Topic ${topic.id}</div>
+          <div class="q-text">${q.text}</div>
+          <button class="reveal-btn" onclick="toggleAnswer('${qid}_ans', this)">▶ Reveal Model Answer</button>
+          <div class="answer-box" id="${qid}_ans"><div class="answer-label">◆ Model Answer</div>${q.explain}</div>
+        </div>`;
+      }
+    });
+
+    // ── COMMON MISTAKES ──
+    html += `<div class="topic-divider"><div class="topic-divider-line"></div><div class="topic-divider-label">◆ COMMON MISTAKES</div><div class="topic-divider-line"></div></div>`;
+    topic.mistakes.forEach((m, mi) => {
+      html += `<div class="mistake-card"><div class="item-num">Mistake ${mi + 1}</div><div class="item-text">${m}</div></div>`;
+    });
+
+    // ── LECTURER TRICKS ──
+    html += `<div class="topic-divider"><div class="topic-divider-line"></div><div class="topic-divider-label">◆ LECTURER TRICKS</div><div class="topic-divider-line"></div></div>`;
+    topic.tricks.forEach((t, ti2) => {
+      html += `<div class="trick-card"><div class="item-num">Trick ${ti2 + 1}</div><div class="item-text">${t}</div></div>`;
+    });
+
+    // ── MNEMONIC ──
+    html += `<div class="topic-divider"><div class="topic-divider-line"></div><div class="topic-divider-label">◆ MNEMONIC</div><div class="topic-divider-line"></div></div>`;
+    html += `<div class="mnemonic-box">
+      <div class="mnemonic-label">◆ Memory Aid · Topic ${topic.id}</div>
+      <div class="mnemonic-text">${topic.mnemonic.text}</div>
+      <div class="mnemonic-explain">${topic.mnemonic.explain}</div>
+    </div>`;
+
+    panel.innerHTML = html;
+    container.appendChild(panel);
+  });
+}
+
+// ═══════════════════════════════════════════════════════════════
+// MCQ LOGIC
+// ═══════════════════════════════════════════════════════════════
+function selectOpt(qid, selected, correct, ti, qi) {
+  const optBtns = document.querySelectorAll(`[id^="${qid}_opt"]`);
+  optBtns.forEach(b => { b.disabled = true; });
+  optBtns[correct].classList.add('correct');
+
+  const fb = document.getElementById(qid + '_fb');
+  const ansBox = document.getElementById(qid + '_ans');
+  ansBox.classList.add('show');
+
+  if (selected === correct) {
+    fb.textContent = '✓ Correct!';
+    fb.className = 'feedback show correct-msg';
+  } else {
+    optBtns[selected].classList.add('wrong');
+    fb.textContent = '✗ Wrong — see explanation below.';
+    fb.className = 'feedback show wrong-msg';
+  }
+}
+
+function toggleAnswer(id, btn) {
+  const box = document.getElementById(id);
+  if (box.classList.contains('show')) {
+    box.classList.remove('show');
+    btn.textContent = '▶ Reveal Model Answer';
+  } else {
+    box.classList.add('show');
+    btn.textContent = '▼ Hide Answer';
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════
+// MOCK TEST
+// ═══════════════════════════════════════════════════════════════
+function renderMock() {
+  const container = document.getElementById('mockQuestions');
+  container.innerHTML = '';
+  MOCK_QS.forEach((q, qi) => {
+    const qid = `mock_${qi}`;
+    const optLetters = ['A', 'B', 'C', 'D'];
+    let optsHtml = q.opts.map((opt, oi) =>
+      `<button class="opt-btn" id="${qid}_opt${oi}" onclick="selectMockOpt(${qi},${oi})" data-idx="${oi}">
+        <span class="opt-letter">${optLetters[oi]}.</span><span>${opt}</span>
+      </button>`
+    ).join('');
+    const div = document.createElement('div');
+    div.className = 'card';
+    div.id = `${qid}_card`;
+    div.innerHTML = `
+      <div class="q-num">Q${qi + 1} of ${MOCK_QS.length} · ${q.topic}</div>
+      <div class="q-text">${q.text}</div>
+      <div class="mcq-options">${optsHtml}</div>
+      <div class="feedback" id="${qid}_fb"></div>
+    `;
+    container.appendChild(div);
+  });
+  updateMockScore();
+}
+
+function selectMockOpt(qi, selected) {
+  if (mockState[qi] !== null) return;
+  mockState[qi] = selected;
+  const qid = `mock_${qi}`;
+  const q = MOCK_QS[qi];
+  const optBtns = document.querySelectorAll(`[id^="${qid}_opt"]`);
+  optBtns.forEach(b => { b.disabled = true; });
+  optBtns[q.ans].classList.add('correct');
+  const fb = document.getElementById(qid + '_fb');
+  if (selected === q.ans) {
+    mockCorrect++;
+    fb.textContent = '✓ Correct!';
+    fb.className = 'feedback show correct-msg';
+  } else {
+    optBtns[selected].classList.add('wrong');
+    fb.textContent = `✗ Wrong. Correct: ${['A','B','C','D'][q.ans]}.`;
+    fb.className = 'feedback show wrong-msg';
+  }
+  mockAnswered++;
+  updateMockScore();
+}
+
+function updateMockScore() {
+  document.getElementById('mockScore').textContent = `${mockCorrect} / ${mockAnswered}`;
+  const pct = (mockAnswered / MOCK_QS.length) * 100;
+  document.getElementById('mockProgBar').style.width = pct + '%';
+}
+
+function resetMock() {
+  mockAnswered = 0; mockCorrect = 0;
+  mockState.fill(null);
+  renderMock();
+}
+
+// ═══════════════════════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════════════════════
+renderOverview();
+renderTopics();
+renderMock();
+</script>
+</body>
+</html>
